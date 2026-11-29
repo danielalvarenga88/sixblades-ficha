@@ -1365,6 +1365,7 @@ var cycleStart  = '';   // 'YYYY-MM-DD': only sessions AFTER this date count for
 var examDate    = '';   // scheduled belt exam date
 var examLog     = [];   // [{date,result:'aprovado'|'reprovado',belt,toBelt,note}]
 var beltHistory = [];   // archived belt cycles
+var curriculoV1 = false; // handwritten curriculum already imported into this profile
 
 // Multi-profile (school, sensei and logo are shared by every profile)
 var DEFAULT_SHARED = {school:'SixBlades Uberlândia', sensei:'Augusto Maciel', logo:''};
@@ -1374,6 +1375,17 @@ var profileOrder  = ['p1'];
 var activeId      = 'p1';
 
 function K(b,g,i){ return b+'|'+g+'|'+i; }
+// every technique key of a block: default items plus the extras added by the user
+function blockKeys(bl){
+  var out=[];
+  for(var gi=0;gi<bl.groups.length;gi++){
+    var g=bl.groups[gi];
+    for(var ii=0;ii<g.items.length;ii++) out.push(K(bl.id,g.n,g.items[ii]));
+    var cl=customTechs[bl.id+'|||'+g.n]||[];
+    for(var ci=0;ci<cl.length;ci++) out.push(K(bl.id,g.n,'__custom__'+ci));
+  }
+  return out;
+}
 function mastered(k){ return (reps[k]||0) >= META; }
 function stage(n){ return n===0?'s0':n<20?'s1':n<30?'s2':'s3'; }
 function dayKey(y,m,d){ return y+'-'+(m+1<10?'0':'')+(m+1)+'-'+(d<10?'0':'')+d; }
@@ -1557,7 +1569,8 @@ function collectProfileData(){
     reps:reps, regrasOk:regrasOk, freq:freq, trainDays:trainDays, notes:notes,
     techNames:techNames, techDescs:techDescs, customTechs:customTechs, graduations:graduations,
     cfg:profileCfgSnapshot(),
-    cycleStart:cycleStart, examDate:examDate, examLog:examLog, beltHistory:beltHistory
+    cycleStart:cycleStart, examDate:examDate, examLog:examLog, beltHistory:beltHistory,
+    curriculoV1:curriculoV1
   };
 }
 
@@ -1576,6 +1589,7 @@ function loadProfileData(d){
   cfg.graus=(gr>=1&&gr<=11)?gr:defaultGraus(cfg.system);
   cfg.beltSince=pc.beltSince||'';
   cycleStart=d.cycleStart||''; examDate=d.examDate||''; examLog=d.examLog||[]; beltHistory=d.beltHistory||[];
+  curriculoV1=!!d.curriculoV1;
   cfg.school=shared.school; cfg.sensei=shared.sensei; cfg.logo=shared.logo;
 }
 
@@ -2132,11 +2146,7 @@ function renderBlocks(){
 
   for(var bi=0;bi<BLOCKS.length;bi++){
     var bl=BLOCKS[bi];
-    var allKeys=[];
-    for(var gi=0;gi<bl.groups.length;gi++){
-      var g=bl.groups[gi];
-      for(var ii=0;ii<g.items.length;ii++) allKeys.push(K(bl.id,g.n,g.items[ii]));
-    }
+    var allKeys=blockKeys(bl);
     var mCount=0;
     for(var ki=0;ki<allKeys.length;ki++) if(mastered(allKeys[ki])) mCount++;
     var total=allKeys.length;
@@ -2300,13 +2310,7 @@ function renderRegras(){
 function updateStats(){
   renderTotalGeral();
   var allK=[];
-  for(var bi=0;bi<BLOCKS.length;bi++){
-    var bl=BLOCKS[bi];
-    for(var gi=0;gi<bl.groups.length;gi++){
-      var g=bl.groups[gi];
-      for(var ii=0;ii<g.items.length;ii++) allK.push(K(bl.id,g.n,g.items[ii]));
-    }
-  }
+  for(var bi=0;bi<BLOCKS.length;bi++) allK=allK.concat(blockKeys(BLOCKS[bi]));
   var mCount=0, totalReps=0, techScore=0;
   for(var i=0;i<allK.length;i++){
     var v=reps[allK[i]]||0;
@@ -2368,7 +2372,7 @@ function resetAll(){
   if(!confirm('Resetar os dados de "'+nm+'"?\n\nApaga: calendario, repeticoes, anotacoes, graduacoes, exames e historico de faixas deste usuario.\nMantem: nomes e descricoes das tecnicas, faixa atual e configuracoes.\n\nOs outros usuarios nao sao afetados. Faca um Backup antes se tiver duvida.')) return;
   loadProfileData({
     techNames:techNames, techDescs:techDescs, customTechs:customTechs,
-    cfg:profileCfgSnapshot()
+    cfg:profileCfgSnapshot(), curriculoV1:true
   });
   calGoToday();
   saveState(); renderAll(); setStatus('ok');
@@ -3616,10 +3620,13 @@ function deleteCustomTech(btn){
   if(!customTechs[cKey]) return;
   if(!confirm('Remover esta tecnica? As reps serao perdidas.')) return;
   // Also remove reps and desc for this tech
-  var ek=bid+'|'+gn+'|__custom__'+ci;
-  var sk=ek.replace(/[^a-z0-9]/gi,'_');
-  delete reps[K(bid,gn,'__custom__'+ci)];
-  delete techDescs[ek];
+  var oldLen=customTechs[cKey].length;
+  for(var sj=ci; sj<oldLen; sj++){
+    var curK=K(bid,gn,'__custom__'+sj), nxtK=K(bid,gn,'__custom__'+(sj+1));
+    var curD=bid+'|'+gn+'|__custom__'+sj, nxtD=bid+'|'+gn+'|__custom__'+(sj+1);
+    if(sj+1<oldLen && reps[nxtK]!==undefined) reps[curK]=reps[nxtK]; else delete reps[curK];
+    if(sj+1<oldLen && techDescs[nxtD]!==undefined) techDescs[curD]=techDescs[nxtD]; else delete techDescs[curD];
+  }
   customTechs[cKey].splice(ci,1);
   saveState(); renderBlocks(); updateStats();
 }
@@ -4225,7 +4232,7 @@ function createProfile(){
   profilesStore[id]={name:name, data:{
     reps:{}, regrasOk:{}, freq:4, trainDays:{}, notes:{}, techNames:{}, techDescs:{}, customTechs:{}, graduations:{},
     cfg:{athlete:name, belt:(xel('new-prof-belt').value||'branca'), aulasPorGrau:apg, system:newProfSystem, birthYear:by||'', graus:graus, beltSince:''},
-    cycleStart:'', examDate:'', examLog:[], beltHistory:[]
+    cycleStart:'', examDate:'', examLog:[], beltHistory:[], curriculoV1:true
   }};
   profileOrder.push(id);
   nEl.value='';
@@ -4414,8 +4421,166 @@ function touchDragEnd(e){
   touchSrcId = null;
 }
 
+
+// ── CURRICULO (caderno manuscrito, exame de faixa branca 12/11/2026) ─────────
+// [nome, descricao, conferir]. nome=null mantem o nome padrao. Itens alem dos
+// padroes do grupo viram tecnicas extras (contam na nota do exame).
+var CURRICULO_V1 = {
+  'rasp|Guarda fechada': [
+    ['Tesourinha',''],
+    ['Nanã-Neném','',1],
+    ['Partindo da kimura',''],
+    ['Tesourinha (invertendo no "time")','',1]
+  ],
+  'rasp|Guarda aberta': [
+    ['Aranha (inicia sempre na borboleta)','Perna direita em cima e chuta o joelho.'],
+    ['Laço abrindo a lateral',''],
+    ['Laço',''],
+    ['De La Riva','']
+  ],
+  'rasp|Meia guarda': [
+    ['Pedalada + entrada de cotovelo','Abraça a outra perna e faz a inversão.'],
+    ['Pedalada + abraçada das costas','Troca os ganchos, sobe já segurando o joelho e peito do pé.'],
+    ['Profunda (p/ trás)','Segura a lapela e depois troca de mão. Depois troca o gancho e raspa.'],
+    ['Profunda (p/ frente)','Segura a lapela e depois troca de mão. Depois passa por baixo empurrando o oponente p/ frente. Finaliza a passagem puxando joelho e pé.']
+  ],
+  'pass|Passagem guarda fechada': [
+    ['Lapela e manga, ficar em pé','Segurar na lapela e manga – ficar em pé.'],
+    ['Joelho no cóccix','Joelho no cóccix, estica a outra perna p/ trás. Segura o pé e leva até o ombro.'],
+    ['São Paulo Pass',''],
+    ['Lapela nas axilas, esperar joelho','Segurar lapela nas duas axilas e esperar joelho.']
+  ],
+  'pass|Passagem guarda aberta': [
+    ['Toreada','Com as mãos tateando os joelhos ou uma mão no joelho e outra no quadril.'],
+    ['Baloinho','Tateada nos joelhos, entra com as duas mãos no meio das pernas e fecha mão c/ mão. Joelho direito entra no cóccix, mão na gola cruzada e pressão para passar.'],
+    ['Aranha','Segura a perna direita, lateraliza o oponente e dá uma barrigada p/ estourar a aranha alta. Já cai estabilizando.'],
+    ['De La Riva','Engulo a perna quando o oponente for me empurrar. Sento sobre o pé e espeto o joelho, abrindo a perna na ponta do pé do oponente. Troco a pegada, seguro uma barra de calça e passo fazendo pressão.']
+  ],
+  'pass|Passagem meia guarda': [
+    ['Abraçando a cabeça','Livra a bolinha do joelho e já segura a calça do oponente na altura do joelho. Entra c/ o outro joelho p/ que fique paralelo à coxa do oponente. Abre empurrando esse joelho paralelo e levantando o joelho do oponente p/ tirar o pé.'],
+    ['Meia montada','Livra a bolinha do joelho e já quebra o quadril p/ meia montada.'],
+    ['Espetando o joelho para fora','Livra a bolinha do joelho, espeta o joelho para fora já abrindo a base.']
+  ],
+  'fin|Guarda fechada': [
+    ['Armlock',''],['Estrangulamento',''],['Estrangulamento de lapela',''],['Triângulo','']
+  ],
+  'fin|Guarda aberta': [
+    ['Triângulo (aranha)','Pé direito no alto. Para dar o bote, abaixa o pé direito ao mesmo tempo que vai voltando com as costas no chão. Feito isso entra o bote no triângulo.'],
+    ['Armlock (aranha)','Mesma estrutura do triângulo (acima). Lembrar do joelho c/ joelho e de nunca cruzar os pés.'],
+    ['Omoplata (laço) + wave',''],
+    ['Botinha (aranha)','']
+  ],
+  'fin|Montada': [
+    ['Estrangulamento',''],['Armlock',''],['Americana',''],['Ezequiel',''],['Triângulo','']
+  ],
+  'fin|Cem quilos': [
+    ['Kimura',''],
+    ['Americana','Busca o punho com a mão que está na cabeça.'],
+    ['Katagatame',''],
+    ['Relógio','']
+  ],
+  'fin|Costas': [
+    ['Mata-leão',''],['Arco e flexa',''],['Zip choke','',1]
+  ],
+  'qued|Quedas de quadril': [
+    ['Koshi-guruma','Abraça a cabeça.'],
+    ['O-goshi','Abraça a cintura.'],
+    ['Harai-goshi','Mantém as pegadas e faz a varrida com a perna.']
+  ],
+  'qued|Quedas de mão': [
+    ['Baiana',''],['Single-leg',''],['Ippon-seoi de joelho','Aterrissa de joelho.',1]
+  ],
+  'qued|Quedas de perna': [
+    ['O-soto-gari',''],['Ouchi-gari',''],['Kouchi-gari','Varrida por dentro.']
+  ],
+  'nogi|Heel Hook': [
+    ['50/50 – Inside',''],
+    ['50/50 – Outside',''],
+    ['Laço uma perna c/ botinha','Pé no quadril, pé embaixo da bunda. Com a mão esquerda laço o pé.',1],
+    ['De La Riva','Já encaixando abaixo da axila, sento e encaixo o heel hook.']
+  ],
+  'nogi|Leg Locks': [
+    [null,'De La Riva'],
+    [null,'Começa da fechada, quando o oponente levanta, giro o pé, espeto o joelho; o outro pé vai no quadril e joelho c/ joelho + barrigada.'],
+    [null,'Abraço as costas, mão no pé, passo meu joelho p/ o outro lado, deixo já com a outra perna embaixo da axila, joelho com joelho, quadril p/ prensar.']
+  ],
+  'said|Saídas de costas': [
+    ['Caio p/ lado da esgrima','Caio p/ o lado da esgrima, tiro os ganchos, mantenho o braço segurando a perna, empurro/peso com as costas e giro abraçando a cabeça.'],
+    ['Alivia a pressão do seatbelt','Alivia a pressão do seatbelt, caio p/ o lado da esgrima, tiro o gancho direito, faço a passada p/ o outro lado e vou pesando, invertendo, procurando a goela.',1],
+    ['Saída p/ meia guarda profunda','Tira o gancho, vai com as costas no chão, vai p/ a meia guarda profunda. Troca a lapela, segura no cós da calça, coloca o gancho no pé e inverte.',1]
+  ],
+  'said|Saídas de montada': [
+    ['Ponte sobre o ombro',''],
+    ['Fuga de quadril repondo c/ escudo','Inverte o lado.'],
+    ['Elevação pélvica c/ supinada','']
+  ],
+  'said|Saídas de cem quilos': [
+    ['Fuga de quadril repondo com escudo',''],
+    ['Inversão (rotando)','',1],
+    ['Fuga de quadril (costas) + wave','']
+  ]
+};
+
+function curriculoSplit(k){ var i=k.indexOf('|'); return [k.slice(0,i), k.slice(i+1)]; }
+
+// Merges the curriculum into {techNames,techDescs,customTechs}. Never overwrites a name,
+// description or extra technique that already exists; never touches reps, calendar or notes.
+function mergeCurriculo(tn, td, ct){
+  var added=0;
+  for(var bi=0;bi<BLOCKS.length;bi++){
+    var bl=BLOCKS[bi];
+    for(var gi=0;gi<bl.groups.length;gi++){
+      var g=bl.groups[gi], list=CURRICULO_V1[bl.id+'|'+g.n];
+      if(!list) continue;
+      for(var i=0;i<list.length;i++){
+        var nm=list[i][0], ds=list[i][1]||'';
+        if(list[i][2]) ds=(ds?ds+' ':'')+'(conferir leitura do caderno)';
+        if(i<g.items.length){
+          var key=K(bl.id,g.n,g.items[i]);
+          if(nm && !tn[key]){ tn[key]=nm; added++; }
+          if(ds && !td[key]){ td[key]=ds; }
+        } else {
+          var ck=bl.id+'|||'+g.n;
+          if(!ct[ck]) ct[ck]=[];
+          var dup=false;
+          for(var x=0;x<ct[ck].length;x++){
+            if((ct[ck][x].name||'').toLowerCase()===nm.toLowerCase()){ dup=true; break; }
+          }
+          if(dup) continue;
+          ct[ck].push({name:nm, desc:''});
+          if(ds) td[bl.id+'|'+g.n+'|__custom__'+(ct[ck].length-1)]=ds;
+          added++;
+        }
+      }
+    }
+  }
+  return added;
+}
+
+// Runs once, on the first open after this version, for the first (original) profile only.
+function runCurriculoImportOnce(){
+  var id=profileOrder[0];
+  if(!id || !profilesStore[id] && id!==activeId) return 0;
+  var n=0;
+  if(id===activeId){
+    if(curriculoV1) return 0;
+    n=mergeCurriculo(techNames, techDescs, customTechs);
+    curriculoV1=true;
+  } else {
+    var pd=profilesStore[id].data=profilesStore[id].data||{};
+    if(pd.curriculoV1) return 0;
+    pd.techNames=pd.techNames||{}; pd.techDescs=pd.techDescs||{}; pd.customTechs=pd.customTechs||{};
+    n=mergeCurriculo(pd.techNames, pd.techDescs, pd.customTechs);
+    pd.curriculoV1=true;
+  }
+  saveState();
+  return n;
+}
+
 // ── INIT ──────────────────────────────────────────────────────────────────────
 loadState();
+var curriculoAdded=0;
+try{ curriculoAdded=runCurriculoImportOnce(); }catch(eCur){}
 calGoToday();
 loadPanelOrder();
 applyPanelOrder();
@@ -4426,6 +4591,7 @@ setTimeout(function(){
   setTimeout(function(){ renderEvol(); renderCalendar(); }, 120);
   // Backup reminder check
   checkBackupReminder();
+  if(curriculoAdded>0) setTimeout(function(){ toast('Anota\u00e7\u00f5es do caderno importadas: '+curriculoAdded+' t\u00e9cnicas. Confira as marcadas com (conferir).'); }, 600);
 }, 0);
 
 </script>
