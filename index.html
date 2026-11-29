@@ -107,6 +107,7 @@
   .cal-day.cal-today .cal-day-num{color:var(--accent)}
   .cal-dots{display:flex;gap:2px;align-items:center;flex-wrap:wrap;justify-content:center;padding:0 2px;margin-top:1px}
   .cal-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0}
+  .cal-day .cal-dot.nv{background:transparent !important;border:1px solid var(--muted);box-sizing:border-box}
   .cal-day.s1{background:rgba(37,99,235,0.13);border-color:rgba(37,99,235,0.3)}
   .cal-day.s2{background:rgba(37,99,235,0.23);border-color:rgba(37,99,235,0.45)}
   .cal-day.s3plus{background:rgba(201,168,76,0.15);border-color:rgba(201,168,76,0.45)}
@@ -285,6 +286,70 @@
   .tech-edit-hint{font-size:9px;color:var(--accent);margin-top:2px;font-style:italic}
 
   /* NOTES FLOATING BUTTON */
+
+  /* grade de aulas / check-in */
+  .checkin-box{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:12px}
+  .ci-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px}
+  .ci-title{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:1px}
+  .ci-title span{color:var(--accent);font-size:13px;margin-left:6px}
+  .ci-link{background:none;border:none;color:var(--accent);font-size:11px;font-weight:600;cursor:pointer;padding:6px 2px;-webkit-tap-highlight-color:transparent;font-family:inherit}
+  .ci-chips{display:flex;flex-direction:column;gap:6px}
+  .ci-chip{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:11px 12px;color:var(--text);font-size:13px;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:inherit}
+  .ci-chip .ci-h{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);min-width:42px}
+  .ci-chip .ci-n{flex:1;font-weight:600}
+  .ci-chip .ci-tag{font-size:9px;font-family:'JetBrains Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+  .ci-chip.nc{opacity:.7}
+  .ci-chip.done{border-color:var(--green);background:var(--green-dim);opacity:1}
+  .ci-chip.done .ci-tag{color:var(--green)}
+  .ci-chip.done.nc{border-color:var(--muted);background:rgba(120,120,140,0.12)}
+  .ci-chip.done.nc .ci-tag{color:var(--muted)}
+  .ci-empty{font-size:12px;color:var(--muted);padding:4px 0}
+  .ci-foot{margin-top:8px;font-size:11px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+  .dm-sum{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:12px}
+  .dm-sum b{color:var(--text)} .dm-sum b.ok{color:var(--green)} .dm-sum b.nv{color:var(--orange)}
+  .dm-sec{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:14px 0 6px}
+  .dm-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .dm-main{flex:1;display:flex;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:11px 12px;color:var(--text);font-size:13px;cursor:pointer;text-align:left;font-family:inherit;-webkit-tap-highlight-color:transparent}
+  .dm-row.done .dm-main{border-color:var(--green);background:var(--green-dim)}
+  .dm-chk{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--green);flex-shrink:0}
+  .dm-row.done .dm-chk{border-color:var(--green)}
+  .dm-h{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);min-width:42px}
+  .dm-n{flex:1;font-weight:600;font-size:13px}
+  .dm-tag{font-size:10px;font-family:'JetBrains Mono',monospace;border-radius:14px;padding:6px 10px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);cursor:pointer;white-space:nowrap;font-weight:600}
+  .dm-tag.ok{color:var(--green);border-color:var(--green)}
+  .dm-tag.nv{color:var(--orange);border-color:var(--orange)}
+  .dm-tag.mut{cursor:default}
+  .dm-x{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:var(--surface2);color:var(--muted);cursor:pointer;font-size:14px;flex-shrink:0}
+  .dm-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .dm-btn{flex:1;min-width:130px;padding:11px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+  .gm-sec{margin-bottom:18px}
+  .gm-title{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1px;margin-bottom:6px}
+  .gm-note{font-size:11px;color:var(--muted);margin:6px 0}
+  .gm-lv{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:13px}
+  .gm-lv input{width:18px;height:18px}
+  .gm-day{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin:12px 0 4px}
+  .gm-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--border)}
+  .gm-h{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);min-width:42px}
+  .gm-n{flex:1;font-size:12px}
+  .gm-empty{font-size:11px;color:var(--muted)}
+  .gm-sel,.gm-in{background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:7px 6px;font-size:12px;font-family:inherit;min-width:0}
+  .gm-sel{max-width:150px}
+  .gm-del{width:28px;height:28px;border-radius:50%;border:1px solid var(--border);background:var(--surface2);color:var(--muted);cursor:pointer}
+  .gm-add{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .gm-add .full{grid-column:1/-1}
+  .gm-restore{margin-top:14px;width:100%;padding:11px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);font-size:12px;cursor:pointer;font-family:inherit}
+  .conf-box{margin-top:12px;border-top:1px solid var(--border);padding-top:10px;font-size:12px}
+  .conf-title{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+  .conf-line{color:var(--muted);margin-bottom:4px}
+  .conf-line strong{color:var(--text)}
+  .conf-row{display:flex;gap:8px;margin:8px 0}
+  .conf-row input{flex:1;min-width:0;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:9px 10px;font-size:13px;font-family:inherit}
+  .conf-btn{padding:9px 12px;border-radius:6px;border:1px solid var(--accent);background:var(--accent-glow);color:var(--accent);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+  .conf-ok{color:var(--green);font-weight:600}
+  .conf-help{color:var(--muted);font-size:11px}
+  .conf-warn{color:var(--orange);font-size:11px;margin-top:6px}
+  .freq-real{font-size:11px;color:var(--muted);margin:0 0 10px}
+  .freq-real strong{color:var(--text)}
   #notes-fab{
     position:fixed;bottom:24px;right:18px;z-index:900;
     width:52px;height:52px;border-radius:50%;
@@ -919,7 +984,7 @@
 <div class="timeline-section">
   <div class="section-title"><span></span>Projeção de Datas</div>
   <div class="freq-control">
-    <span class="freq-label">Frequência:</span>
+    <span class="freq-label">Válidas/semana:</span>
     <button class="freq-btn" onclick="setFreq(2)">2×/sem</button>
     <button class="freq-btn" onclick="setFreq(3)">3×/sem</button>
     <button class="freq-btn active" onclick="setFreq(4)">4×/sem</button>
@@ -929,6 +994,7 @@
       <span class="freq-custom-label">x/sem</span>
     </div>
   </div>
+  <div class="freq-real" id="freq-real"></div>
   <div class="timeline-grid" id="timeline-grid"></div>
 </div>
 </div>
@@ -944,6 +1010,7 @@
     &#9733; Ao completar o <span id="aula-last-grau">4º grau</span>, o exame ou a promoção pode ser marcado com <span id="aula-sensei-label">o Sensei</span>.
     <span id="aulas-hint" style="color:var(--accent);margin-left:4px"></span>
   </div>
+  <div class="conf-box" id="conf-box"></div>
 </div>
 
 <!-- GRADUATION HISTORY PANEL -->
@@ -970,6 +1037,7 @@
 <div class="panel-drag-handle" draggable="true" ontouchstart="touchDragStart(event,'cal')" ontouchend="touchDragEnd(event)" ontouchmove="touchDragMove(event)" ondragstart="panelDragStart(event,'cal')" ondragend="panelDragEnd(event)" title="Arraste para reordenar"><div class="panel-drag-handle-dots"><span><b></b><b></b></span><span><b></b><b></b></span><span><b></b><b></b></span></div></div>
 <div class="cal-section">
   <div class="section-title"><span></span>Calendário de Treinos</div>
+  <div class="checkin-box" id="checkin-box"></div>
   <div class="cal-top">
     <div class="cal-nav">
       <button class="cal-nav-btn" onclick="calPrev()">&#8249;</button>
@@ -977,8 +1045,8 @@
       <button class="cal-nav-btn" onclick="calNext()">&#8250;</button>
     </div>
     <div class="cal-kpis">
-      <div class="cal-kpi"><div class="cal-kpi-val" id="cal-mes">0</div><div class="cal-kpi-lbl">Sessoes/mes</div></div>
-      <div class="cal-kpi"><div class="cal-kpi-val green" id="cal-total">0</div><div class="cal-kpi-lbl">Total</div></div>
+      <div class="cal-kpi"><div class="cal-kpi-val" id="cal-mes">0</div><div class="cal-kpi-lbl">Válidas/total<br>no mês</div></div>
+      <div class="cal-kpi"><div class="cal-kpi-val green" id="cal-total">0</div><div class="cal-kpi-lbl">Faixa/total<br>geral</div></div>
     </div>
   </div>
   <div class="cal-weekdays">
@@ -993,8 +1061,9 @@
       <div class="cal-leg"><div class="cal-leg-dot" style="background:var(--accent);opacity:0.5"></div>1</div>
       <div class="cal-leg"><div class="cal-leg-dot" style="background:var(--accent)"></div>2</div>
       <div class="cal-leg"><div class="cal-leg-dot" style="background:var(--gold)"></div>3+</div>
+      <div class="cal-leg"><div class="cal-leg-dot" style="border:1px solid var(--muted);box-sizing:border-box"></div>não conta</div>
     </div>
-    <div class="cal-hint">Toque rapido: +1 sessao · Toque longo (0,6s): -1 sessao</div>
+    <div class="cal-hint">Toque: abre o dia e marca as aulas · Toque longo (0,6s): -1 sessao</div>
   </div>
 </div>
 </div>
@@ -1006,6 +1075,13 @@
 
   <!-- FILTER BAR -->
   <div class="evol-filter-bar">
+    <div class="evol-filter-group">
+      <span class="evol-filter-label">Contagem</span>
+      <div class="evol-filter-pills" id="filter-basis-pills">
+        <button class="evol-pill active" data-b="valid" onclick="setEvolBasis('valid')">Válidas p/ graduação</button>
+        <button class="evol-pill" data-b="total" onclick="setEvolBasis('total')">Total de aulas</button>
+      </div>
+    </div>
     <div class="evol-filter-group">
       <span class="evol-filter-label">Periodo</span>
       <div class="evol-filter-pills" id="filter-period-pills">
@@ -1084,6 +1160,30 @@
   </div>
 </div>
 
+
+<!-- DAY MODAL -->
+<div class="modal-overlay" id="day-modal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <div class="modal-title">AULAS <span id="day-modal-date"></span></div>
+      <button class="modal-close" onclick="closeDayModal()">&#10005;</button>
+    </div>
+    <div class="modal-body" id="day-modal-body"></div>
+  </div>
+</div>
+
+<!-- GRADE MODAL -->
+<div class="modal-overlay" id="grade-modal">
+  <div class="modal-sheet" style="max-height:92vh">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <div class="modal-title">GRADE DE AULAS</div>
+      <button class="modal-close" onclick="closeGradeModal()">&#10005;</button>
+    </div>
+    <div class="modal-body" id="grade-modal-body"></div>
+  </div>
+</div>
 
 <!-- NOTES FAB -->
 <button id="notes-fab" onclick="openNotes(todayKey())" title="Anotar treino de hoje">
@@ -1340,6 +1440,9 @@ var REGRAS = [
 // ── STATE ─────────────────────────────────────────────────────────────────────
 var reps = {}, regrasOk = {}, freq = 4;
 var trainDays = {};
+var trainLog  = {};   // 'YYYY-MM-DD' -> [{s:slotId|'', n:name, h:'HH:MM', lv:level, v:true|false}] classified check-ins
+var validOffset = 0;  // manual adjustment (reconciliation with the Sensei app) added to the current cycle count
+var senseiCheck = null; // last reconciliation {date,count}
 var calYear, calMonth;
 var notes       = {};  // 'YYYY-MM-DD' -> {treino, dific, obs, techs}
 var techNames   = {};  // techKey -> custom name
@@ -1369,7 +1472,7 @@ var curriculoV1 = false; // handwritten curriculum already imported into this pr
 
 // Multi-profile (school, sensei and logo are shared by every profile)
 var DEFAULT_SHARED = {school:'SixBlades Uberlândia', sensei:'Augusto Maciel', logo:''};
-var shared        = {school:DEFAULT_SHARED.school, sensei:DEFAULT_SHARED.sensei, logo:''};
+var shared        = {school:DEFAULT_SHARED.school, sensei:DEFAULT_SHARED.sensei, logo:'', grade:null};
 var profilesStore = {};      // id -> {name, data}
 var profileOrder  = ['p1'];
 var activeId      = 'p1';
@@ -1393,21 +1496,40 @@ function todayKey(){ var t=new Date(); return dayKey(t.getFullYear(),t.getMonth(
 function calGoToday(){ var t=new Date(); calYear=t.getFullYear(); calMonth=t.getMonth(); }
 
 // Sessions with date AFTER 'from' (exclusive) and up to 'to' (inclusive). Empty bound = open.
-function sessionsBetween(from, to){
+// Sessions are classified: "valid" ones count for the degrees/belt, the others only for the grand total.
+// trainDays[k] = total sessions of the day; trainLog[k] = classified check-ins. Sessions without a log
+// entry (everything recorded before the class grid existed) count as valid.
+function logOn(k){ return trainLog[k]||[]; }
+function invOn(k){
+  var l=logOn(k), n=0;
+  for(var i=0;i<l.length;i++) if(l[i].v===false) n++;
+  return Math.min(n, trainDays[k]||0);
+}
+function validOn(k){ return Math.max(0,(trainDays[k]||0)-invOn(k)); }
+// all=true counts every session; default counts only the valid ones
+function sessionsBetween(from, to, all){
   var s=0, keys=Object.keys(trainDays);
   for(var i=0;i<keys.length;i++){
     var k=keys[i];
     if(from && k<=from) continue;
     if(to && k>to) continue;
-    s+=trainDays[k]||0;
+    s+=all?(trainDays[k]||0):validOn(k);
   }
   return s;
 }
-function allSessions(){ return sessionsBetween('',''); }            // grand total (all belts)
-function totalSessions(){ return sessionsBetween(cycleStart,''); }  // sessions of the current belt cycle
+function allSessions(){ return sessionsBetween('','',true); }       // grand total (all belts, all classes)
+function cycleSessions(to){ return Math.max(0, sessionsBetween(cycleStart,to||'')+(validOffset||0)); } // valid sessions of the current belt cycle
+function totalSessions(){ return cycleSessions(''); }
+function cycleTotalSessions(){ return sessionsBetween(cycleStart,'',true); }
+function cycleInvalidCount(){ return cycleTotalSessions()-sessionsBetween(cycleStart,''); }
 function monthSessions(y,m){
   var s=0, days=new Date(y,m+1,0).getDate();
   for(var d=1;d<=days;d++) s+=trainDays[dayKey(y,m,d)]||0;
+  return s;
+}
+function monthValid(y,m){
+  var s=0, days=new Date(y,m+1,0).getDate();
+  for(var d=1;d<=days;d++) s+=validOn(dayKey(y,m,d));
   return s;
 }
 // ── GRADUATION-AWARE GRADE PROGRESS ─────────────────────────────────────────
@@ -1424,7 +1546,7 @@ function recomputeGradStats(){
   for(var n=1;n<=N;n++){
     var g=graduations[n];
     if(!g || !g.date) break;
-    var cum=sessionsBetween(cycleStart, g.date);
+    var cum=cycleSessions(g.date);
     g.totalAulas=cum;
     g.aulasNoCiclo=Math.max(0, cum-prevCum);
     prevCum=cum;
@@ -1458,7 +1580,7 @@ function gradeProgress(){
 var gradModalN = 0; // which grade is being confirmed
 
 function gradModalRawFor(n, dateVal){
-  var cum=sessionsBetween(cycleStart, dateVal);
+  var cum=cycleSessions(dateVal);
   return Math.max(0, cum-getGradeStart(n));
 }
 
@@ -1542,13 +1664,14 @@ function gradeIndexFor(cum, apg, n){
 function gradeBand(cum, apg, n){ return 'g'+(((gradeIndexFor(cum,apg,n)-1)%4)+1); }
 // Cumulative sessions per day, restarting at every belt change
 function buildCumulativeMap(){
-  var keys=Object.keys(trainDays).filter(function(k){ return trainDays[k]>0; }).sort();
-  var bounds=cycleBoundaries(), bi=0, map={}, cum=0;
+  var keys=Object.keys(trainDays).filter(function(k){ return validOn(k)>0; }).sort();
+  var bounds=cycleBoundaries(), bi=0, map={}, cum=0, offDone=false;
   for(var i=0;i<keys.length;i++){
     var moved=false;
     while(bi<bounds.length && keys[i]>bounds[bi]){ bi++; moved=true; }
     if(moved) cum=0;
-    cum+=trainDays[keys[i]];
+    if(bi>=bounds.length && !offDone){ cum+=(validOffset||0); offDone=true; }
+    cum+=validOn(keys[i]);
     map[keys[i]]=cum;
   }
   return map;
@@ -1561,12 +1684,12 @@ function newProfileId(){ return 'p'+Date.now().toString(36)+Math.floor(Math.rand
 
 function profileCfgSnapshot(){
   return {athlete:cfg.athlete, belt:cfg.belt, aulasPorGrau:cfg.aulasPorGrau,
-          system:cfg.system, birthYear:cfg.birthYear, graus:cfg.graus, beltSince:cfg.beltSince};
+          system:cfg.system, birthYear:cfg.birthYear, graus:cfg.graus, beltSince:cfg.beltSince, lvOk:cfg.lvOk};
 }
 
 function collectProfileData(){
   return {
-    reps:reps, regrasOk:regrasOk, freq:freq, trainDays:trainDays, notes:notes,
+    reps:reps, regrasOk:regrasOk, freq:freq, trainDays:trainDays, trainLog:trainLog, validOffset:validOffset, senseiCheck:senseiCheck, notes:notes,
     techNames:techNames, techDescs:techDescs, customTechs:customTechs, graduations:graduations,
     cfg:profileCfgSnapshot(),
     cycleStart:cycleStart, examDate:examDate, examLog:examLog, beltHistory:beltHistory,
@@ -1577,6 +1700,7 @@ function collectProfileData(){
 function loadProfileData(d){
   d=d||{};
   reps=d.reps||{}; regrasOk=d.regrasOk||{}; freq=d.freq||4; trainDays=d.trainDays||{};
+  trainLog=d.trainLog||{}; validOffset=parseInt(d.validOffset,10)||0; senseiCheck=d.senseiCheck||null;
   notes=d.notes||{}; techNames=d.techNames||{}; techDescs=d.techDescs||{}; customTechs=d.customTechs||{};
   graduations=d.graduations||{};
   var pc=d.cfg||{};
@@ -1588,6 +1712,7 @@ function loadProfileData(d){
   var gr=parseInt(pc.graus,10);
   cfg.graus=(gr>=1&&gr<=11)?gr:defaultGraus(cfg.system);
   cfg.beltSince=pc.beltSince||'';
+  cfg.lvOk=(pc.lvOk && typeof pc.lvOk==='object')?pc.lvOk:defaultLvOk(cfg.belt);
   cycleStart=d.cycleStart||''; examDate=d.examDate||''; examLog=d.examLog||[]; beltHistory=d.beltHistory||[];
   curriculoV1=!!d.curriculoV1;
   cfg.school=shared.school; cfg.sensei=shared.sensei; cfg.logo=shared.logo;
@@ -1613,6 +1738,7 @@ function applyState(d){
     shared.school=(sh.school!==undefined)?sh.school:DEFAULT_SHARED.school;
     shared.sensei=(sh.sensei!==undefined)?sh.sensei:DEFAULT_SHARED.sensei;
     shared.logo=sh.logo||'';
+    shared.grade=(Object.prototype.toString.call(sh.grade)==='[object Array]')?sh.grade:null;
     profilesStore=d.profiles;
     profileOrder=(d.order||[]).filter(function(id){ return profilesStore[id]; });
     for(var i=0;i<ids.length;i++){ if(profileOrder.indexOf(ids[i])<0) profileOrder.push(ids[i]); }
@@ -1624,6 +1750,7 @@ function applyState(d){
     shared.school=(pc.school!==undefined)?pc.school:DEFAULT_SHARED.school;
     shared.sensei=(pc.sensei!==undefined)?pc.sensei:DEFAULT_SHARED.sensei;
     shared.logo=pc.logo||'';
+    shared.grade=null;
     profilesStore={}; profileOrder=['p1']; activeId='p1';
     loadProfileData(d);
     if(pc.athlete===undefined) cfg.athlete='Daniel';
@@ -1717,10 +1844,11 @@ var MONTHS=['Janeiro','Fevereiro','Marco','Abril','Maio','Junho','Julho','Agosto
 
 function renderCalendar(){
   if(calYear===undefined) calGoToday();
+  renderCheckin();
   var today=todayKey();
   document.getElementById('cal-month-label').textContent=MONTHS[calMonth]+' '+calYear;
-  document.getElementById('cal-mes').textContent=monthSessions(calYear,calMonth);
-  document.getElementById('cal-total').textContent=allSessions();
+  document.getElementById('cal-mes').textContent=monthValid(calYear,calMonth)+'/'+monthSessions(calYear,calMonth);
+  document.getElementById('cal-total').textContent=totalSessions()+'/'+allSessions();
 
   // streaks
   var allKeys=Object.keys(trainDays).filter(function(k){ return trainDays[k]>0; }).sort();
@@ -1756,6 +1884,7 @@ function renderCalendar(){
       var dow=new Date(calYear,calMonth,day).getDay();
       var isFuture=k>today, isToday=k===today;
       var sessions=trainDays[k]||0;
+      var vsess=validOn(k);
 
       var el=document.createElement('div');
       var cls='cal-day';
@@ -1774,7 +1903,7 @@ function renderCalendar(){
         var dotsEl=document.createElement('div'); dotsEl.className='cal-dots';
         var show=sessions>4?4:sessions;
         for(var s=0;s<show;s++){
-          var dot=document.createElement('div'); dot.className='cal-dot'; dotsEl.appendChild(dot);
+          var dot=document.createElement('div'); dot.className='cal-dot'+(s>=vsess?' nv':''); dotsEl.appendChild(dot);
         }
         if(sessions>4){
           var more=document.createElement('div');
@@ -1783,7 +1912,7 @@ function renderCalendar(){
         }
         el.appendChild(dotsEl);
         var cum=cumMap[k]||0;
-        if(cum>0){
+        if(cum>0 && vsess>0){
           var band=document.createElement('div');
           var cp=cycleParamsForDay(k);
           band.className='cal-day-band band-'+gradeBand(cum, cp.apg, cp.n);
@@ -1839,7 +1968,7 @@ function renderCalendar(){
         function endPress(){
           clearTimeout(pressTimer);
           el.classList.remove('pressing');
-          if(!didLongPress){ addSession(k); }
+          if(!didLongPress){ openDayModal(k); }
           didLongPress=false;
         }
         function cancelPress(){
@@ -1863,16 +1992,14 @@ function renderCalendar(){
   }
 }
 
-function addSession(k){
-  trainDays[k]=(trainDays[k]||0)+1;
-  saveState(); renderCalendar(); updateAulas();
-}
 function removeSession(k){
   if(!trainDays[k]) return;
+  var l=trainLog[k];
+  if(l && l.length>0) l.pop();
   trainDays[k]--;
-  if(trainDays[k]<=0) delete trainDays[k];
+  cleanupDay(k);
   toast('Sessao removida');
-  saveState(); renderCalendar(); updateAulas();
+  saveState(); refreshTraining();
 }
 function calPrev(){ calMonth--; if(calMonth<0){calMonth=11;calYear--;} renderCalendar(); }
 function calNext(){ calMonth++; if(calMonth>11){calMonth=0;calYear++;} renderCalendar(); }
@@ -1937,7 +2064,7 @@ function updateAulas(){
       h += '<button class="grad-undo-btn" onclick="desfazerGrau('+n+')">&#8617; Desfazer</button>';
     } else {
       var can = rawVal >= APG - 2; // enabled a little before the goal (Sensei decides the timing)
-      h += '<span class="grade-detail-stat">Ciclo atual: <strong>' + rawVal + '/' + APG + '</strong> aulas</span>';
+      h += '<span class="grade-detail-stat">Ciclo atual: <strong>' + rawVal + '/' + APG + '</strong> aulas válidas</span>';
       if(rawVal > APG) h += '<span class="grade-detail-stat" style="color:var(--orange)">+' + (rawVal-APG) + ' alem da meta</span>';
       h += '<button class="grade-conquistado-btn' + (can?'':' disabled') + '" ' +
            (can ? 'onclick="receberGrau('+n+')"' : 'onclick=""') +
@@ -1961,7 +2088,7 @@ function updateAulas(){
       t = N + 'º grau concluído — agende o exame ou a promoção!'; col = 'var(--green)';
     } else {
       var rem = Math.max(0, APG - gp['raw'+firstPending]);
-      t = 'Faltam ' + rem + ' sessões para o ' + firstPending + 'º grau';
+      t = 'Faltam ' + rem + ' aulas válidas para o ' + firstPending + 'º grau';
       if(rem > 0) t += ' (~' + Math.ceil(rem / apw) + ' sem.)';
       col = ['var(--muted)','var(--accent)','var(--gold)','var(--green)'][(firstPending-1)%4];
     }
@@ -1969,6 +2096,7 @@ function updateAulas(){
     hint.style.color = col;
   }
 
+  renderConf();
   renderGradHistory();
   renderTimeline();
   renderExame();
@@ -2029,6 +2157,7 @@ function fmtMY(d){
   return d.toLocaleDateString('pt-BR',{month:'short',year:'numeric'});
 }
 function renderTimeline(){
+  renderFreqReal();
   var apw  = freq<0.5?0.5:freq;
   var gp   = gradeProgress();
   var APG  = curAPG();
@@ -2381,9 +2510,19 @@ function resetAll(){
 // ── EVOLUCAO ──────────────────────────────────────────────────────────────────
 // ── EVOLUCAO FILTER STATE ────────────────────────────────────────────────────
 var evolFilter = { period: 'all', year: '', month: '' };
+var evolBasis = 'valid';   // 'valid' (only classes that count for the degrees) | 'total' (every class)
+function evVal(k){ return evolBasis==='total' ? (trainDays[k]||0) : validOn(k); }
+function setEvolBasis(b){
+  evolBasis=(b==='total')?'total':'valid';
+  var ps=document.querySelectorAll('#filter-basis-pills .evol-pill');
+  for(var i=0;i<ps.length;i++){
+    if(ps[i].getAttribute('data-b')===evolBasis) ps[i].classList.add('active'); else ps[i].classList.remove('active');
+  }
+  renderEvol();
+}
 
 function getFilteredKeys(){
-  var allKeys = Object.keys(trainDays).filter(function(k){ return trainDays[k]>0; }).sort();
+  var allKeys = Object.keys(trainDays).filter(function(k){ return evVal(k)>0; }).sort();
   if(allKeys.length === 0) return [];
   var today = new Date(); today.setHours(0,0,0,0);
   var p = evolFilter.period;
@@ -2461,7 +2600,7 @@ function updateFilterInfo(){
 function populateYearSelect(){
   var sel = document.getElementById('filter-year-sel');
   if(!sel) return;
-  var keys = Object.keys(trainDays).filter(function(k){ return trainDays[k]>0; }).sort();
+  var keys = Object.keys(trainDays).filter(function(k){ return evVal(k)>0; }).sort();
   var years = {};
   for(var i=0;i<keys.length;i++) years[keys[i].slice(0,4)]=1;
   var curYear = new Date().getFullYear();
@@ -2494,7 +2633,7 @@ function getMonthlyData(filteredKeys){
   for(var i=0;i<filteredKeys.length;i++){
     var k=filteredKeys[i];
     var ym=k.slice(0,7);
-    map[ym]=(map[ym]||0)+(trainDays[k]||0);
+    map[ym]=(map[ym]||0)+(evVal(k)||0);
   }
   var yms=Object.keys(map).sort();
   var result=[];
@@ -2516,7 +2655,7 @@ function getWeeklyData(filteredKeys){
     var dow=d.getDay(); var off=dow===0?6:dow-1;
     var mon=new Date(d.getTime()); mon.setDate(d.getDate()-off);
     var wk=dayKey(mon.getFullYear(),mon.getMonth(),mon.getDate());
-    map[wk]=(map[wk]||0)+(trainDays[k]||0);
+    map[wk]=(map[wk]||0)+(evVal(k)||0);
   }
   var wks=Object.keys(map).sort();
   var result=[];
@@ -2535,7 +2674,7 @@ function renderEvol(){
 
   // KPIs
   var total=0;
-  for(var i=0;i<filteredKeys.length;i++) total+=trainDays[filteredKeys[i]]||0;
+  for(var i=0;i<filteredKeys.length;i++) total+=evVal(filteredKeys[i])||0;
   document.getElementById('ev-total').textContent=total;
   document.getElementById('ev-diasativos').textContent=filteredKeys.length;
 
@@ -2642,11 +2781,11 @@ function renderBarras(monthly){
   // build cumulative per month for color
   var monthColorFn=makeMonthColorFn();
   var cumRun=0;
-  var allMonthlyKeys=Object.keys(trainDays).filter(function(k){ return trainDays[k]>0; }).sort();
+  var allMonthlyKeys=Object.keys(trainDays).filter(function(k){ return evVal(k)>0; }).sort();
   var allMonthMap={};
   for(var i=0;i<allMonthlyKeys.length;i++){
     var ym=allMonthlyKeys[i].slice(0,7);
-    allMonthMap[ym]=(allMonthMap[ym]||0)+(trainDays[allMonthlyKeys[i]]||0);
+    allMonthMap[ym]=(allMonthMap[ym]||0)+(evVal(allMonthlyKeys[i])||0);
   }
   var allYms=Object.keys(allMonthMap).sort();
   var cumByYm={};
@@ -2728,18 +2867,18 @@ function renderAcum(filteredKeys){
   var chartW=W-padL-padR, cH=H-padT-padB;
 
   // ── Build full cumulative history to find baseCum ──
-  var allKeys=Object.keys(trainDays).filter(function(k){ return trainDays[k]>0; }).sort();
+  var allKeys=Object.keys(trainDays).filter(function(k){ return evVal(k)>0; }).sort();
   var baseCum=0;
   var firstFiltered=filteredKeys[0];
   for(var i=0;i<allKeys.length;i++){
-    if(allKeys[i]<firstFiltered) baseCum+=trainDays[allKeys[i]]||0;
+    if(allKeys[i]<firstFiltered) baseCum+=evVal(allKeys[i])||0;
   }
 
   // ── Build cumulative points per filtered day ──
   var points=[];
   var cum=baseCum;
   for(var i=0;i<filteredKeys.length;i++){
-    cum+=trainDays[filteredKeys[i]]||0;
+    cum+=evVal(filteredKeys[i])||0;
     points.push({d:filteredKeys[i],c:cum});
   }
 
@@ -2748,7 +2887,7 @@ function renderAcum(filteredKeys){
   var monthMap={};
   for(var i=0;i<filteredKeys.length;i++){
     var ym=filteredKeys[i].slice(0,7);
-    monthMap[ym]=(monthMap[ym]||0)+(trainDays[filteredKeys[i]]||0);
+    monthMap[ym]=(monthMap[ym]||0)+(evVal(filteredKeys[i])||0);
   }
   var yms=Object.keys(monthMap).sort();
   var months=[];
@@ -2764,7 +2903,8 @@ function renderAcum(filteredKeys){
 
   function px(dateStr){ return padL+((new Date(dateStr)-firstDate)/86400000/totalDays)*chartW; }
   // vertical scale grows with the data (a belt cycle can exceed 4 grades of sessions)
-  var cycleBase=cycleStart?sessionsBetween('',cycleStart):0;
+  var cycleBase=cycleStart?sessionsBetween('',cycleStart,evolBasis==='total'):0;
+  var thrOff=(evolBasis==='valid')?(validOffset||0):0;
   var APGc=curAPG();
   var yMax=Math.max(cycleBase+APGc*maxGraus(), points[points.length-1].c);
   yMax=Math.max(40, Math.ceil(yMax/40)*40);
@@ -2785,7 +2925,8 @@ function renderAcum(filteredKeys){
 
   // ── Grade threshold lines (draw first, behind everything) ──
   var gLines=[];
-  for(var gk=1;gk<=maxGraus();gk++) gLines.push({v:cycleBase+APGc*gk, c:GRADE_COLORS[(gk-1)%4], l:gk+'g'});
+  for(var gk=1;gk<=maxGraus();gk++) gLines.push({v:cycleBase+APGc*gk-thrOff, c:GRADE_COLORS[(gk-1)%4], l:gk+'g'});
+  if(evolBasis!=='valid') gLines=[];   // degree thresholds only make sense for the valid count
   for(var gi=0;gi<gLines.length;gi++){
     var gY=py(gLines[gi].v);
     if(gY<padT-2||gY>padT+cH+2) continue;
@@ -2964,7 +3105,7 @@ function renderHeat(filteredKeys){
       var k=dayKey(dd.getFullYear(),dd.getMonth(),dd.getDate());
       var y=padT+d*(cellSize+cellGap);
       var inFilter=filteredKeys.indexOf(k)>=0;
-      var s=inFilter?(trainDays[k]||0):0;
+      var s=inFilter?(evVal(k)||0):0;
       var isFut=k>today;
       var fill;
       if(isFut||(!inFilter&&k>filteredKeys[filteredKeys.length-1])) fill='transparent';
@@ -3681,7 +3822,10 @@ function renderTotalGeral(){
   for(var i=0;i<examLog.length;i++){ if(examLog[i].result==='aprovado') ap++; else if(examLog[i].result==='reprovado') rp++; }
   grid.innerHTML =
     tgCard('main', allSessions(), 'Aulas<br>(total geral)') +
-    tgCard('', totalSessions(), 'Aulas na<br>faixa atual') +
+    tgCard('', totalSessions(), 'Aulas válidas<br>na faixa atual') +
+    tgCard('', cycleInvalidCount(), 'Aulas fora da<br>contagem (faixa)') +
+    tgCard('', cycleTotalSessions(), 'Aulas na faixa<br>(total)') +
+    tgCard('', curAPG(), 'Meta de aulas<br>por grau') +
     tgCard('gold', repsGrandTotal(), 'Reps<br>(total geral)') +
     tgCard('', countTrainingDays(), 'Dias<br>de treino') +
     tgCard('green', beltHistory.length, 'Faixas<br>concluídas') +
@@ -3725,7 +3869,7 @@ function renderExamBox(){
     var due = (examDate && dd<=0);
     box.className='exam-box'+(due?' due':'');
     h+='<div class="exam-belts">'+beltChipHtml(cfg.belt)+'<span class="exam-arrow">&#10140;</span>'+beltChipHtml(next.id)+'</div>';
-    h+='<div class="exam-info">Graus conquistados nesta faixa: <strong>'+gcount+'/'+N+'</strong> &middot; Aulas no ciclo: <strong>'+totalSessions()+'</strong>'+ageLine;
+    h+='<div class="exam-info">Graus conquistados nesta faixa: <strong>'+gcount+'/'+N+'</strong> &middot; Aulas válidas no ciclo: <strong>'+totalSessions()+'</strong>'+ageLine;
     if(gcount<N) h+='<br>Em geral o exame é marcado depois do '+N+'º grau (confirme com o professor).';
     h+='</div>';
     var adv=examAdvisories(examDate||todayKey());
@@ -4007,7 +4151,7 @@ function archiveCurrentBelt(endDate, toBelt){
   beltHistory.push({
     belt:cfg.belt, toBelt:toBelt, sistema:cfg.system,
     startDate:cycleStart||firstTrainingDate(), prevCycleStart:cycleStart, endDate:endDate,
-    aulas:sessionsBetween(cycleStart,endDate), dias:days, aulasPorGrau:curAPG(), grausMax:maxGraus(),
+    aulas:cycleSessions(endDate), dias:days, aulasPorGrau:curAPG(), grausMax:maxGraus(),
     graduations:gcopy, graus:Object.keys(gcopy).length,
     repsTotal:rt, tecnicasDominadas:dom,
     reps:JSON.parse(JSON.stringify(reps)), regrasOk:JSON.parse(JSON.stringify(regrasOk))
@@ -4046,6 +4190,7 @@ function confirmExamResult(){
     examLog.push({date:date, result:'aprovado', belt:fromBelt, toBelt:next.id, note:note});
     cfg.belt=next.id; cfg.aulasPorGrau=apg; cfg.graus=graus; cycleStart=date;
     reps={}; regrasOk={}; graduations={}; examDate='';
+    cfg.lvOk=defaultLvOk(cfg.belt); validOffset=0; senseiCheck=null;
     closeExamModal();
     saveState();
     renderAll();
@@ -4066,6 +4211,7 @@ function confirmExamResult(){
     examLog.push({date:date, result:'transicao', belt:fromBelt, toBelt:target, note:note});
     cfg.system='adulto'; cfg.belt=target; cfg.graus=graus; cfg.aulasPorGrau=apg; cycleStart=date;
     reps={}; regrasOk={}; graduations={}; examDate='';
+    cfg.lvOk=defaultLvOk(cfg.belt); validOffset=0; senseiCheck=null;
   }
   closeExamModal();
   saveState();
@@ -4086,6 +4232,7 @@ function undoBeltChange(){
   cfg.belt=e.belt; cfg.aulasPorGrau=e.aulasPorGrau||40; cycleStart=e.prevCycleStart||'';
   cfg.system=e.sistema||'adulto'; cfg.graus=e.grausMax||defaultGraus(cfg.system);
   reps=e.reps||{}; regrasOk=e.regrasOk||{}; graduations=e.graduations||{}; examDate='';
+  cfg.lvOk=defaultLvOk(cfg.belt); validOffset=0; senseiCheck=null;
   saveState();
   renderAll();
   toast('Troca de faixa desfeita');
@@ -4230,7 +4377,7 @@ function createProfile(){
   commitActiveProfile();
   var id=newProfileId();
   profilesStore[id]={name:name, data:{
-    reps:{}, regrasOk:{}, freq:4, trainDays:{}, notes:{}, techNames:{}, techDescs:{}, customTechs:{}, graduations:{},
+    reps:{}, regrasOk:{}, freq:4, trainDays:{}, trainLog:{}, notes:{}, techNames:{}, techDescs:{}, customTechs:{}, graduations:{},
     cfg:{athlete:name, belt:(xel('new-prof-belt').value||'branca'), aulasPorGrau:apg, system:newProfSystem, birthYear:by||'', graus:graus, beltSince:''},
     cycleStart:'', examDate:'', examLog:[], beltHistory:[], curriculoV1:true
   }};
@@ -4575,6 +4722,358 @@ function runCurriculoImportOnce(){
   }
   saveState();
   return n;
+}
+
+
+// ── GRADE DE AULAS, CHECK-IN E AULAS VALIDAS ─────────────────────────────────
+var LEVELS=[
+  {id:'todos', n:'Todos os níveis'},
+  {id:'inic',  n:'Iniciantes'},
+  {id:'avanc', n:'Avançados'},
+  {id:'open',  n:'Open mat'},
+  {id:'nogi',  n:'NoGi / Sem kimono'},
+  {id:'outro', n:'Outro'}
+];
+var WD_NAMES=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+var WD_ORDER=[1,2,3,4,5,6,0];
+var dayModalK='';
+
+function levelName(id){ for(var i=0;i<LEVELS.length;i++) if(LEVELS[i].id===id) return LEVELS[i].n; return 'Aula'; }
+// beginners' classes stop counting once the athlete leaves the white belt (editable in the grade screen)
+function defaultLvOk(belt){ return (belt==='branca')?{}:{inic:false}; }
+function lvCounts(lv){ return !(cfg.lvOk && cfg.lvOk[lv]===false); }
+
+// Default grid: SixBlades adult schedule (kids classes and the women's mat are not listed; add them if you need)
+function buildDefaultGrade(){
+  var g=[], n=0;
+  function a(d,h,lv,nm){ n++; g.push({id:'g'+(n<10?'0':'')+n, d:d, h:h, lv:lv, n:nm||''}); }
+  // Segunda
+  a(1,'05:30','todos'); a(1,'06:30','inic'); a(1,'12:00','todos'); a(1,'19:00','nogi','NoGi (Tatame 1)'); a(1,'20:00','todos');
+  // Terça
+  a(2,'05:30','inic'); a(2,'06:30','todos'); a(2,'12:00','todos'); a(2,'17:30','todos');
+  a(2,'18:30','inic','Iniciantes (Tatame 2)'); a(2,'19:30','avanc','Avançados (Tatame 1)'); a(2,'19:30','inic','Iniciantes (Tatame 2)'); a(2,'20:45','todos');
+  // Quarta
+  a(3,'06:30','todos'); a(3,'12:00','todos'); a(3,'19:00','nogi','NoGi (Tatame 1)'); a(3,'20:00','todos');
+  // Quinta
+  a(4,'05:30','inic'); a(4,'06:30','todos'); a(4,'12:00','todos'); a(4,'17:30','todos');
+  a(4,'18:30','inic','Iniciantes (Tatame 2)'); a(4,'19:30','avanc','Avançados (Tatame 1)'); a(4,'19:30','inic','Iniciantes (Tatame 2)'); a(4,'20:45','todos');
+  // Sexta
+  a(5,'06:30','nogi','Sem kimono'); a(5,'12:00','nogi','Sem kimono'); a(5,'19:00','nogi','Sem kimono');
+  // Sábado e domingo
+  a(6,'09:00','inic'); a(6,'10:00','open'); a(0,'09:00','todos');
+  return g;
+}
+function getGrade(){ if(!shared.grade) shared.grade=buildDefaultGrade(); return shared.grade; }
+function slotById(id){ var g=getGrade(); for(var i=0;i<g.length;i++) if(g[i].id===id) return g[i]; return null; }
+function slotsForDow(dow){
+  var g=getGrade(), out=[];
+  for(var i=0;i<g.length;i++) if(g[i].d===dow) out.push(g[i]);
+  out.sort(function(a,b){ return a.h<b.h?-1:(a.h>b.h?1:(a.id<b.id?-1:1)); });
+  return out;
+}
+function slotLabel(s){ return s.n||levelName(s.lv); }
+function findCheckin(k,sid){
+  var l=logOn(k);
+  for(var i=0;i<l.length;i++) if(l[i].s===sid) return i;
+  return -1;
+}
+function cleanupDay(k){
+  if(!trainDays[k] || trainDays[k]<=0){ delete trainDays[k]; delete trainLog[k]; }
+  else if(trainLog[k] && !trainLog[k].length){ delete trainLog[k]; }
+}
+function refreshTraining(){
+  renderCalendar(); updateAulas(); renderEvol();
+  if(dayModalK) renderDayModal();
+}
+function ciAfter(msg){ saveState(); refreshTraining(); toast(msg); }
+
+function toggleCheckin(k,sid){
+  var i=findCheckin(k,sid);
+  if(i>=0){
+    trainLog[k].splice(i,1);
+    trainDays[k]=Math.max(0,(trainDays[k]||0)-1);
+    cleanupDay(k);
+    ciAfter('Check-in removido');
+    return;
+  }
+  var sl=slotById(sid); if(!sl) return;
+  if(!trainLog[k]) trainLog[k]=[];
+  var v=lvCounts(sl.lv);
+  trainLog[k].push({s:sl.id, n:slotLabel(sl), h:sl.h, lv:sl.lv, v:v});
+  trainDays[k]=(trainDays[k]||0)+1;
+  ciAfter(v ? ('Aula válida registrada — '+totalSessions()+'/'+curAPG()+' no ciclo') : 'Aula registrada — não conta para a graduação');
+}
+function ciTap(el){ toggleCheckin(el.getAttribute('data-k'), el.getAttribute('data-s')); }
+
+function renderCheckin(){
+  var box=document.getElementById('checkin-box'); if(!box) return;
+  var k=todayKey(), dow=new Date().getDay(), slots=slotsForDow(dow);
+  var h='<div class="ci-head"><div class="ci-title">Check-in de hoje<span>'+WD_NAMES[dow]+'</span></div>'+
+        '<button class="ci-link" onclick="openGradeModal()">&#9881; Grade</button></div>';
+  if(!slots.length){
+    h+='<div class="ci-empty">Sem aulas na grade hoje.</div>';
+  } else {
+    h+='<div class="ci-chips">';
+    for(var i=0;i<slots.length;i++){
+      var sl=slots[i], idx=findCheckin(k,sl.id), done=idx>=0;
+      var cnt=done?(logOn(k)[idx].v!==false):lvCounts(sl.lv);
+      h+='<button class="ci-chip'+(done?' done':'')+(cnt?'':' nc')+'" data-k="'+k+'" data-s="'+sl.id+'" onclick="ciTap(this)">'+
+         '<span class="ci-h">'+sl.h+'</span><span class="ci-n">'+escHtml(slotLabel(sl))+'</span>'+
+         '<span class="ci-tag">'+(done?'&#10003; ':'')+(cnt?'conta':'só total')+'</span></button>';
+    }
+    h+='</div>';
+  }
+  var tt=trainDays[k]||0, vv=validOn(k);
+  h+='<div class="ci-foot"><span>Hoje: '+vv+' válida'+(vv===1?'':'s')+' · '+tt+' no total</span>'+
+     '<button class="ci-link" onclick="openDayModal(todayKey())">Outro horário / aula avulsa</button></div>';
+  box.innerHTML=h;
+}
+
+// ── day sheet ──
+function openDayModal(k){
+  dayModalK=k;
+  renderDayModal();
+  document.getElementById('day-modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeDayModal(){
+  document.getElementById('day-modal').classList.remove('open');
+  dayModalK='';
+  if(!document.querySelector('.modal-overlay.open')) document.body.style.overflow='';
+}
+function renderDayModal(){
+  var k=dayModalK; if(!k) return;
+  var dow=parseDay(k).getDay();
+  document.getElementById('day-modal-date').textContent=WD_NAMES[dow]+' · '+fmtDayBR(k);
+  var tot=trainDays[k]||0, val=validOn(k), l=logOn(k);
+  var slots=slotsForDow(dow), used={}, i;
+  var h='<div class="dm-sum"><span>Total: <b>'+tot+'</b></span><span>Válidas: <b class="ok">'+val+'</b></span><span>Não contam: <b class="nv">'+(tot-val)+'</b></span></div>';
+  h+='<div class="dm-sec">Grade de '+WD_NAMES[dow]+'</div>';
+  if(!slots.length) h+='<div class="ci-empty">Sem aulas na grade neste dia.</div>';
+  for(i=0;i<slots.length;i++){
+    var sl=slots[i], idx=findCheckin(k,sl.id), done=idx>=0;
+    if(done) used[idx]=1;
+    var cnt=done?(l[idx].v!==false):lvCounts(sl.lv);
+    h+='<div class="dm-row'+(done?' done':'')+'"><button class="dm-main" data-k="'+k+'" data-s="'+sl.id+'" onclick="ciTap(this)">'+
+       '<span class="dm-chk">'+(done?'&#10003;':'')+'</span><span class="dm-h">'+sl.h+'</span><span class="dm-n">'+escHtml(slotLabel(sl))+'</span></button>';
+    if(done) h+='<button class="dm-tag '+(cnt?'ok':'nv')+'" data-k="'+k+'" data-i="'+idx+'" onclick="dmFlip(this)">'+(cnt?'conta':'não conta')+'</button>';
+    else h+='<span class="dm-tag mut">'+(cnt?'conta':'só total')+'</span>';
+    h+='</div>';
+  }
+  var others=[];
+  for(i=0;i<l.length;i++) if(!used[i]) others.push(i);
+  var legacy=Math.max(0, tot-l.length);
+  if(others.length || legacy>0){
+    h+='<div class="dm-sec">Outros registros do dia</div>';
+    for(var oi=0;oi<others.length;oi++){
+      var ix=others[oi], en=l[ix], ok=(en.v!==false);
+      h+='<div class="dm-row"><div class="dm-main" style="cursor:default"><span class="dm-h">'+escHtml(en.h||'')+'</span><span class="dm-n">'+escHtml(en.n||'Aula avulsa')+'</span></div>'+
+         '<button class="dm-tag '+(ok?'ok':'nv')+'" data-k="'+k+'" data-i="'+ix+'" onclick="dmFlip(this)">'+(ok?'conta':'não conta')+'</button>'+
+         '<button class="dm-x" data-k="'+k+'" data-i="'+ix+'" onclick="dmRemove(this)" title="Remover">&#10005;</button></div>';
+    }
+    if(legacy>0){
+      h+='<div class="dm-row"><div class="dm-main" style="cursor:default"><span class="dm-n">'+legacy+' aula'+(legacy===1?'':'s')+' sem tipo (registradas antes da grade — contam como válidas)</span></div></div>'+
+         '<div class="dm-btns"><button class="dm-btn" data-k="'+k+'" onclick="dmLegacyNV(this)">Marcar 1 como não válida</button>'+
+         '<button class="dm-btn" data-k="'+k+'" onclick="dmLegacyRemove(this)">Remover 1</button></div>';
+    }
+  }
+  h+='<div class="dm-sec">Adicionar</div>'+
+     '<div class="dm-btns"><button class="dm-btn" data-k="'+k+'" data-v="1" onclick="dmAdd(this)">+ Aula avulsa (conta)</button>'+
+     '<button class="dm-btn" data-k="'+k+'" data-v="0" onclick="dmAdd(this)">+ Aula avulsa (não conta)</button></div>'+
+     '<div class="dm-btns"><button class="dm-btn" data-k="'+k+'" onclick="dmNotes(this)">&#9998; Anotar este treino</button>'+
+     '<button class="dm-btn" onclick="openGradeModal()">&#9881; Editar grade</button></div>';
+  document.getElementById('day-modal-body').innerHTML=h;
+}
+function dmFlip(el){
+  var k=el.getAttribute('data-k'), i=parseInt(el.getAttribute('data-i'),10), l=trainLog[k];
+  if(!l || !l[i]) return;
+  l[i].v=(l[i].v===false);
+  ciAfter(l[i].v?'Esta aula agora conta para a graduação':'Esta aula não conta mais para a graduação');
+}
+function dmRemove(el){
+  var k=el.getAttribute('data-k'), i=parseInt(el.getAttribute('data-i'),10), l=trainLog[k];
+  if(!l || !l[i]) return;
+  l.splice(i,1);
+  trainDays[k]=Math.max(0,(trainDays[k]||0)-1);
+  cleanupDay(k);
+  ciAfter('Registro removido');
+}
+function dmAdd(el){
+  var k=el.getAttribute('data-k'), v=(el.getAttribute('data-v')==='1');
+  if(!trainLog[k]) trainLog[k]=[];
+  trainLog[k].push({s:'', n:'Aula avulsa', h:'', lv:'outro', v:v});
+  trainDays[k]=(trainDays[k]||0)+1;
+  ciAfter(v?'Aula avulsa registrada (conta)':'Aula avulsa registrada (não conta)');
+}
+function dmLegacyNV(el){
+  var k=el.getAttribute('data-k');
+  if((trainDays[k]||0)-logOn(k).length<=0) return;
+  if(!trainLog[k]) trainLog[k]=[];
+  trainLog[k].push({s:'', n:'Aula sem tipo', h:'', lv:'outro', v:false});
+  ciAfter('Aula marcada como não válida');
+}
+function dmLegacyRemove(el){
+  var k=el.getAttribute('data-k');
+  if((trainDays[k]||0)-logOn(k).length<=0) return;
+  trainDays[k]=Math.max(0,(trainDays[k]||0)-1);
+  cleanupDay(k);
+  ciAfter('Aula removida');
+}
+function dmNotes(el){
+  var k=el.getAttribute('data-k');
+  closeDayModal();
+  openNotes(k);
+}
+
+// ── grid editor ──
+function levelOptions(sel){
+  var h='';
+  for(var i=0;i<LEVELS.length;i++) h+='<option value="'+LEVELS[i].id+'"'+(LEVELS[i].id===sel?' selected':'')+'>'+LEVELS[i].n+'</option>';
+  return h;
+}
+function openGradeModal(){
+  renderGradeModal();
+  document.getElementById('grade-modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeGradeModal(){
+  document.getElementById('grade-modal').classList.remove('open');
+  if(!document.querySelector('.modal-overlay.open')) document.body.style.overflow='';
+}
+function renderGradeModal(){
+  var body=document.getElementById('grade-modal-body'); if(!body) return;
+  var h='<div class="gm-sec"><div class="gm-title">O que conta para a graduação</div>'+
+        '<div class="gm-note">Usuário: <b>'+escHtml(cfg.athlete||'')+'</b> · Faixa '+escHtml(getBelt(cfg.belt).name)+'. Marque os tipos de aula que o Sensei reconhece nos graus.</div>';
+  for(var li=0;li<LEVELS.length;li++){
+    h+='<label class="gm-lv"><input type="checkbox" data-lv="'+LEVELS[li].id+'"'+(lvCounts(LEVELS[li].id)?' checked':'')+' onchange="gmLevelToggle(this)"><span>'+LEVELS[li].n+'</span></label>';
+  }
+  h+='<div class="gm-note">A regra vale para os próximos check-ins. O que já foi registrado mantém o tipo; para mudar, abra o dia no calendário e toque em conta / não conta.</div></div>';
+  h+='<div class="gm-sec"><div class="gm-title">Grade semanal</div>';
+  for(var oi=0;oi<WD_ORDER.length;oi++){
+    var dow=WD_ORDER[oi], sl=slotsForDow(dow);
+    h+='<div class="gm-day">'+WD_NAMES[dow]+'</div>';
+    if(!sl.length) h+='<div class="gm-empty">sem aulas</div>';
+    for(var i=0;i<sl.length;i++){
+      h+='<div class="gm-row"><span class="gm-h">'+sl[i].h+'</span><span class="gm-n">'+escHtml(slotLabel(sl[i]))+'</span>'+
+         '<select class="gm-sel" data-id="'+sl[i].id+'" onchange="gmSlotLevel(this)">'+levelOptions(sl[i].lv)+'</select>'+
+         '<button class="gm-del" data-id="'+sl[i].id+'" onclick="gmDel(this)" title="Excluir da grade">&#10005;</button></div>';
+    }
+  }
+  var dopts='';
+  for(var di=0;di<WD_ORDER.length;di++) dopts+='<option value="'+WD_ORDER[di]+'">'+WD_NAMES[WD_ORDER[di]]+'</option>';
+  h+='<div class="gm-day">Adicionar aula à grade</div><div class="gm-add">'+
+     '<select class="gm-in" id="gm-dow">'+dopts+'</select>'+
+     '<input class="gm-in" id="gm-time" type="time" value="19:00">'+
+     '<input class="gm-in full" id="gm-name" type="text" placeholder="Nome (opcional — padrão: o nível)">'+
+     '<select class="gm-in full" id="gm-lv">'+levelOptions('todos')+'</select>'+
+     '<button class="conf-btn full" onclick="gmAdd()">+ Adicionar à grade</button></div>';
+  h+='<button class="gm-restore" onclick="gmRestore()">Restaurar grade padrão da SixBlades</button></div>';
+  body.innerHTML=h;
+}
+function gmLevelToggle(el){
+  if(!cfg.lvOk) cfg.lvOk={};
+  cfg.lvOk[el.getAttribute('data-lv')]=!!el.checked;
+  saveState(); renderCheckin();
+}
+function gmSlotLevel(el){
+  var sl=slotById(el.getAttribute('data-id')); if(!sl) return;
+  sl.lv=el.value;
+  saveState(); renderGradeModal(); renderCheckin();
+}
+function gmDel(el){
+  var id=el.getAttribute('data-id'), g=getGrade();
+  if(!confirm('Excluir esta aula da grade? Os check-ins já registrados não são afetados.')) return;
+  for(var i=0;i<g.length;i++) if(g[i].id===id){ g.splice(i,1); break; }
+  saveState(); renderGradeModal(); renderCheckin();
+}
+function gmAdd(){
+  var dow=parseInt(document.getElementById('gm-dow').value,10);
+  var tm=document.getElementById('gm-time').value;
+  var nm=(document.getElementById('gm-name').value||'').trim();
+  var lv=document.getElementById('gm-lv').value;
+  if(!tm){ toast('Informe o horário.'); return; }
+  getGrade().push({id:'u'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36), d:dow, h:tm, lv:lv, n:nm});
+  saveState(); renderGradeModal(); renderCheckin();
+  toast('Aula adicionada à grade');
+}
+function gmRestore(){
+  if(!confirm('Restaurar a grade padrão da SixBlades? A grade atual será substituída. Os check-ins já registrados não são afetados.')) return;
+  shared.grade=buildDefaultGrade();
+  saveState(); renderGradeModal(); renderCheckin();
+}
+
+// ── reconciliation with the Sensei app ──
+function renderConf(){
+  var box=document.getElementById('conf-box'); if(!box) return;
+  var base=sessionsBetween(cycleStart,''), cur=cycleSessions('');
+  var h='<div class="conf-title">Conferência com o app do Sensei</div>'+
+        '<div class="conf-line">Aulas válidas na faixa atual no meu app: <strong>'+cur+'</strong>'+
+        (validOffset?' <span class="conf-help">(inclui ajuste de '+(validOffset>0?'+':'')+validOffset+')</span>':'')+'</div>';
+  if(senseiCheck) h+='<div class="conf-line">Última conferência: '+fmtDayBR(senseiCheck.date)+' — Sensei: <strong>'+senseiCheck.count+'</strong></div>';
+  h+='<div class="conf-row"><input type="number" id="conf-input" min="0" inputmode="numeric" placeholder="Aulas no app do Sensei">'+
+     '<button class="conf-btn" onclick="confCheck()">Conferir</button></div><div id="conf-result" class="conf-line"></div>';
+  if(validOffset) h+='<button class="ci-link" onclick="confClear()">Remover ajuste manual</button>';
+  var unt=0, keys=Object.keys(trainDays);
+  for(var i=0;i<keys.length;i++){
+    var k=keys[i];
+    if(cycleStart && k<=cycleStart) continue;
+    unt+=Math.max(0,(trainDays[k]||0)-logOn(k).length);
+  }
+  var hasRule=false;
+  for(var lv in (cfg.lvOk||{})) if(cfg.lvOk[lv]===false) hasRule=true;
+  if(unt>0 && hasRule) h+='<div class="conf-warn">'+unt+' aula'+(unt===1?'':'s')+' desta faixa ainda sem tipo (contam como válidas). Se alguma foi de iniciantes, abra o dia no calendário e use "Marcar 1 como não válida".</div>';
+  box.innerHTML=h;
+}
+function confCheck(){
+  var inp=document.getElementById('conf-input'), res=document.getElementById('conf-result');
+  var v=parseInt(inp.value,10);
+  if(isNaN(v) || v<0){ toast('Informe quantas aulas o app do Sensei mostra.'); return; }
+  var cur=cycleSessions(''), diff=v-cur, h;
+  if(diff===0){
+    h='<span class="conf-ok">&#10003; Bate: os dois apps mostram '+v+' aulas válidas.</span>';
+    senseiCheck={date:todayKey(), count:v};
+    saveState();
+  } else {
+    h='Sensei: <strong>'+v+'</strong> · meu app: <strong>'+cur+'</strong> · diferença de <strong>'+(diff>0?'+':'')+diff+'</strong>. '+
+      '<button class="conf-btn" data-v="'+v+'" onclick="confApply(this)">Ajustar meu app para '+v+'</button> '+
+      '<span class="conf-help">Ou corrija os tipos nos dias do calendário.</span>';
+  }
+  res.innerHTML=h;
+}
+function confApply(el){
+  var v=parseInt(el.getAttribute('data-v'),10);
+  validOffset=v-sessionsBetween(cycleStart,'');
+  senseiCheck={date:todayKey(), count:v};
+  saveState(); renderAll();
+  toast('Ajustado: '+v+' aulas válidas na faixa');
+}
+function confClear(){
+  validOffset=0;
+  saveState(); renderAll();
+  toast('Ajuste manual removido');
+}
+
+// ── real weekly pace of valid classes (feeds the date projection) ──
+function renderFreqReal(){
+  var el=document.getElementById('freq-real'); if(!el) return;
+  var t=new Date(); t.setHours(0,0,0,0);
+  var sum=0;
+  for(var i=0;i<28;i++){
+    var d=new Date(t.getTime()); d.setDate(t.getDate()-i);
+    sum+=validOn(dayKey(d.getFullYear(),d.getMonth(),d.getDate()));
+  }
+  if(sum===0){ el.innerHTML=''; return; }
+  var avg=sum/4, use=Math.max(1,Math.min(7,Math.round(avg*2)/2));
+  el.innerHTML='Ritmo real (últimas 4 semanas): <strong>'+avg.toFixed(1).replace('.',',')+'</strong> aulas válidas/sem. '+
+    '<button class="ci-link" data-f="'+use+'" onclick="useRealFreq(this)">Usar na projeção</button>';
+}
+function useRealFreq(el){
+  var n=parseFloat(el.getAttribute('data-f'));
+  if(!(n>0)) return;
+  var inp=document.getElementById('freq-input'); if(inp) inp.value=n;
+  var btns=document.querySelectorAll('.freq-btn');
+  for(var i=0;i<btns.length;i++) btns[i].classList.remove('active');
+  setFreq(n);
 }
 
 // ── INIT ──────────────────────────────────────────────────────────────────────
