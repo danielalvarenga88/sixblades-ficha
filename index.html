@@ -287,6 +287,59 @@
 
   /* NOTES FLOATING BUTTON */
 
+
+  /* projeção até a preta / meta semanal */
+  .proj-section{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 16px;margin-bottom:16px}
+  .proj-hero{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center;margin-bottom:12px}
+  .proj-hero-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+  .proj-hero-date{font-family:'Bebas Neue',sans-serif;font-size:38px;line-height:1.05;margin:4px 0;color:var(--gold)}
+  .proj-hero-sub{font-size:12px;color:var(--muted)}
+  .proj-ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .proj-ctl label{display:flex;flex-direction:column;gap:3px;font-size:10px;color:var(--muted)}
+  .proj-ctl input{background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px;font-size:13px;font-family:inherit;min-width:0;width:100%}
+  .proj-bar{display:flex;height:22px;border-radius:6px;overflow:hidden;border:1px solid var(--border);margin:6px 0 4px}
+  .proj-seg{display:flex;height:100%;min-width:2px}
+  .proj-seg i{display:block;height:100%}
+  .proj-seg i.wait{background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.45) 0,rgba(0,0,0,.45) 3px,transparent 3px,transparent 6px)}
+  .proj-bar-leg{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:12px}
+  .proj-belt{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:var(--surface2)}
+  .proj-belt-top{display:flex;align-items:center;gap:8px;justify-content:space-between}
+  .proj-belt-name{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+  .proj-chip{width:26px;height:10px;border-radius:2px;border:1px solid rgba(255,255,255,.25)}
+  .proj-belt-date{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--gold)}
+  .proj-belt-lines{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.6}
+  .proj-belt-lines b{color:var(--text)}
+  .proj-tag{display:inline-block;font-size:9px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.5px;border-radius:10px;padding:2px 7px;border:1px solid var(--border);margin-left:4px}
+  .proj-tag.t{color:var(--orange);border-color:var(--orange)}
+  .proj-tag.a{color:var(--green);border-color:var(--green)}
+  .proj-tag.i{color:var(--accent);border-color:var(--accent)}
+  .proj-belt details{margin-top:6px;font-size:11px;color:var(--muted)}
+  .proj-belt summary{cursor:pointer;color:var(--accent);font-weight:600}
+  .proj-sens{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0 10px}
+  .proj-sens td,.proj-sens th{padding:6px 4px;border-bottom:1px solid var(--border);text-align:left}
+  .proj-sens th{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:400}
+  .proj-sens tr.base td{color:var(--gold);font-weight:700}
+  .proj-h{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:14px 0 6px}
+  .proj-note{font-size:11px;color:var(--muted);line-height:1.6}
+  .proj-note li{margin-left:16px;margin-bottom:3px}
+  .goal-box{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:12px}
+  .goal-box.met{border-color:var(--green)}
+  .goal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .goal-title{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:1px}
+  .goal-step{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+  .goal-step button{width:28px;height:28px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:16px;cursor:pointer;line-height:1}
+  .goal-step b{color:var(--text);min-width:14px;text-align:center}
+  .goal-bar{display:flex;gap:4px;margin-bottom:8px}
+  .goal-bar span{flex:1;height:10px;border-radius:3px;background:var(--border)}
+  .goal-bar span.on{background:var(--green)}
+  .goal-bar span.extra{background:var(--gold)}
+  .goal-line{font-size:13px;margin-bottom:4px}
+  .goal-line b{color:var(--green)}
+  .goal-msg{font-size:12px;color:var(--text);line-height:1.5;margin-bottom:6px}
+  .goal-meta{font-size:11px;color:var(--muted);line-height:1.6}
+  .goal-meta b{color:var(--text)}
+  .s-btn.goal-chip{border-color:var(--border);color:var(--muted)}
+  .s-btn.goal-chip.met{border-color:var(--green);color:var(--green)}
   /* grade de aulas / check-in */
   .checkin-box{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:12px}
   .ci-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px}
@@ -949,6 +1002,7 @@
     <div class="status-text" id="status-text"><strong>Pronto</strong></div>
   </div>
   <div class="status-actions">
+    <button class="s-btn goal-chip" id="goal-chip" onclick="goalScroll()">Meta</button>
     <button class="s-btn" onclick="exportBackup()">⬇ Backup</button>
     <button class="s-btn" onclick="document.getElementById('file-input').click()">⬆ Restaurar</button>
     <button class="s-btn danger" onclick="resetAll()">↺ Resetar</button>
@@ -999,6 +1053,14 @@
 </div>
 </div>
 
+<div class="draggable-panel" id="panel-proj" ondragover="panelDragOver(event,'proj')" ondrop="panelDrop(event,'proj')">
+<div class="panel-drag-handle" draggable="true" ontouchstart="touchDragStart(event,'proj')" ontouchend="touchDragEnd(event)" ontouchmove="touchDragMove(event)" ondragstart="panelDragStart(event,'proj')" ondragend="panelDragEnd(event)" title="Arraste para reordenar"><div class="panel-drag-handle-dots"><span><b></b><b></b></span><span><b></b><b></b></span><span><b></b><b></b></span></div></div>
+<div class="proj-section">
+  <div class="section-title"><span></span>Projeção até a Faixa Preta</div>
+  <div id="proj-body"></div>
+</div>
+</div>
+
 <div class="draggable-panel" id="panel-aula" ondragover="panelDragOver(event,'aula')" ondrop="panelDrop(event,'aula')">
 <div class="panel-drag-handle" draggable="true" ontouchstart="touchDragStart(event,'aula')" ontouchend="touchDragEnd(event)" ontouchmove="touchDragMove(event)" ondragstart="panelDragStart(event,'aula')" ondragend="panelDragEnd(event)" title="Arraste para reordenar"><div class="panel-drag-handle-dots"><span><b></b><b></b></span><span><b></b><b></b></span><span><b></b><b></b></span></div></div>
 <div class="aula-section">
@@ -1037,6 +1099,7 @@
 <div class="panel-drag-handle" draggable="true" ontouchstart="touchDragStart(event,'cal')" ontouchend="touchDragEnd(event)" ontouchmove="touchDragMove(event)" ondragstart="panelDragStart(event,'cal')" ondragend="panelDragEnd(event)" title="Arraste para reordenar"><div class="panel-drag-handle-dots"><span><b></b><b></b></span><span><b></b><b></b></span><span><b></b><b></b></span></div></div>
 <div class="cal-section">
   <div class="section-title"><span></span>Calendário de Treinos</div>
+  <div class="goal-box" id="goal-box"></div>
   <div class="checkin-box" id="checkin-box"></div>
   <div class="cal-top">
     <div class="cal-nav">
@@ -1469,6 +1532,9 @@ var examDate    = '';   // scheduled belt exam date
 var examLog     = [];   // [{date,result:'aprovado'|'reprovado',belt,toBelt,note}]
 var beltHistory = [];   // archived belt cycles
 var curriculoV1 = false; // handwritten curriculum already imported into this profile
+var projV1 = false;      // one-time setup of the black-belt projection (pace) already applied
+var goalWeek = 4;        // weekly goal: valid classes per week
+var projCfg = {reg:'', apg:{roxa:75, marrom:85}, graus:4}; // black-belt projection settings
 
 // Multi-profile (school, sensei and logo are shared by every profile)
 var DEFAULT_SHARED = {school:'SixBlades Uberlândia', sensei:'Augusto Maciel', logo:''};
@@ -1693,7 +1759,7 @@ function collectProfileData(){
     techNames:techNames, techDescs:techDescs, customTechs:customTechs, graduations:graduations,
     cfg:profileCfgSnapshot(),
     cycleStart:cycleStart, examDate:examDate, examLog:examLog, beltHistory:beltHistory,
-    curriculoV1:curriculoV1
+    curriculoV1:curriculoV1, projV1:projV1, goalWeek:goalWeek, projCfg:projCfg
   };
 }
 
@@ -1714,7 +1780,9 @@ function loadProfileData(d){
   cfg.beltSince=pc.beltSince||'';
   cfg.lvOk=(pc.lvOk && typeof pc.lvOk==='object')?pc.lvOk:defaultLvOk(cfg.belt);
   cycleStart=d.cycleStart||''; examDate=d.examDate||''; examLog=d.examLog||[]; beltHistory=d.beltHistory||[];
-  curriculoV1=!!d.curriculoV1;
+  curriculoV1=!!d.curriculoV1; projV1=!!d.projV1;
+  goalWeek=(parseInt(d.goalWeek,10)>0)?parseInt(d.goalWeek,10):4;
+  projCfg=normProjCfg(d.projCfg);
   cfg.school=shared.school; cfg.sensei=shared.sensei; cfg.logo=shared.logo;
 }
 
@@ -2097,6 +2165,8 @@ function updateAulas(){
   }
 
   renderConf();
+  renderProj();
+  renderGoal();
   renderGradHistory();
   renderTimeline();
   renderExame();
@@ -2501,7 +2571,7 @@ function resetAll(){
   if(!confirm('Resetar os dados de "'+nm+'"?\n\nApaga: calendario, repeticoes, anotacoes, graduacoes, exames e historico de faixas deste usuario.\nMantem: nomes e descricoes das tecnicas, faixa atual e configuracoes.\n\nOs outros usuarios nao sao afetados. Faca um Backup antes se tiver duvida.')) return;
   loadProfileData({
     techNames:techNames, techDescs:techDescs, customTechs:customTechs,
-    cfg:profileCfgSnapshot(), curriculoV1:true
+    cfg:profileCfgSnapshot(), curriculoV1:true, projV1:true
   });
   calGoToday();
   saveState(); renderAll(); setStatus('ok');
@@ -4379,7 +4449,7 @@ function createProfile(){
   profilesStore[id]={name:name, data:{
     reps:{}, regrasOk:{}, freq:4, trainDays:{}, trainLog:{}, notes:{}, techNames:{}, techDescs:{}, customTechs:{}, graduations:{},
     cfg:{athlete:name, belt:(xel('new-prof-belt').value||'branca'), aulasPorGrau:apg, system:newProfSystem, birthYear:by||'', graus:graus, beltSince:''},
-    cycleStart:'', examDate:'', examLog:[], beltHistory:[], curriculoV1:true
+    cycleStart:'', examDate:'', examLog:[], beltHistory:[], curriculoV1:true, projV1:true
   }};
   profileOrder.push(id);
   nEl.value='';
@@ -4433,7 +4503,7 @@ function toast(msg){
 }
 
 // ── PANEL DRAG & DROP REORDER ─────────────────────────────────────────────────
-var DEFAULT_PANELS = ['timeline','aula','exame','cal','evol'];
+var DEFAULT_PANELS = ['timeline','proj','aula','exame','cal','evol'];
 var panelOrder = DEFAULT_PANELS.slice();
 var dragSrcId  = null;
 var touchStartY = 0;
@@ -4801,7 +4871,7 @@ function toggleCheckin(k,sid){
   var v=lvCounts(sl.lv);
   trainLog[k].push({s:sl.id, n:slotLabel(sl), h:sl.h, lv:sl.lv, v:v});
   trainDays[k]=(trainDays[k]||0)+1;
-  ciAfter(v ? ('Aula válida registrada — '+totalSessions()+'/'+curAPG()+' no ciclo') : 'Aula registrada — não conta para a graduação');
+  ciAfter(checkinMessage(v));
 }
 function ciTap(el){ toggleCheckin(el.getAttribute('data-k'), el.getAttribute('data-s')); }
 
@@ -5076,10 +5146,344 @@ function useRealFreq(el){
   setFreq(n);
 }
 
+
+// ── PROJECAO ATE A FAIXA PRETA ───────────────────────────────────────────────
+// Rules (IBJJF Sistema Geral de Graduação, Art. 2 and 3): minimum time in each belt counted from the
+// IBJJF registration date at that belt, minimum age to receive each belt. Promotion = the latest of
+// "classes done", "minimum time" and "minimum age". Classes done while waiting are lost (no carry-over).
+var PROJ_BELTS=['branca','azul','roxa','marrom'];
+var PROJ_MIN_MONTHS={branca:0, azul:24, roxa:18, marrom:12};
+var PROJ_PROMO_AGE={branca:16, azul:16, roxa:18, marrom:19};   // age needed to receive the NEXT belt (preta: 19)
+
+function normProjCfg(c){
+  var o={reg:'', apg:{roxa:75, marrom:85}, graus:4};
+  if(c && typeof c==='object'){
+    if(typeof c.reg==='string') o.reg=c.reg;
+    if(c.apg && typeof c.apg==='object'){
+      var r=parseInt(c.apg.roxa,10), m=parseInt(c.apg.marrom,10);
+      if(r>=1&&r<=200) o.apg.roxa=r;
+      if(m>=1&&m<=200) o.apg.marrom=m;
+    }
+    var g=parseInt(c.graus,10); if(g>=1&&g<=11) o.graus=g;
+  }
+  return o;
+}
+function getProjCfg(){ return projCfg || (projCfg=normProjCfg(null)); }
+function addDaysD(d,n){ var x=new Date(d.getTime()); x.setDate(x.getDate()+n); return x; }
+function addMonthsD(d,m){
+  var t=new Date(d.getFullYear(), d.getMonth()+m, 1);
+  var dim=new Date(t.getFullYear(), t.getMonth()+1, 0).getDate();
+  t.setDate(Math.min(d.getDate(),dim));
+  return t;
+}
+function isoD(d){ return dayKey(d.getFullYear(),d.getMonth(),d.getDate()); }
+function p2g(n){ return (n<10?'0':'')+n; }
+function fmtDateBR(d){ return p2g(d.getDate())+'/'+p2g(d.getMonth()+1)+'/'+d.getFullYear(); }
+function spanText(a,b){
+  var m=(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth());
+  if(b.getDate()<a.getDate()) m--;
+  if(m<0) m=0;
+  var y=Math.floor(m/12), r=m%12, t=[];
+  if(y) t.push(y+(y===1?' ano':' anos'));
+  if(r||!y) t.push(r+(r===1?' mês':' meses'));
+  return t.join(' e ');
+}
+function projMonthsDiff(a,b){ return Math.round((b.getTime()-a.getTime())/864e5/30.4375*10)/10; }
+
+// classes still needed to finish every degree of the current belt (same logic as the date timeline)
+function projRemainingCurrent(){
+  var gp=gradeProgress(), APG=curAPG(), N=maxGraus(), rem=0, per=[];
+  for(var n=1;n<=N;n++){
+    if(graduations[n]){ per.push(0); continue; }
+    var r=Math.max(0, APG-gp['raw'+n]);
+    per.push(r); rem+=r;
+  }
+  return {rem:rem, per:per};
+}
+
+function projectToBlack(pace){
+  var idx=PROJ_BELTS.indexOf(cfg.belt);
+  if(idx<0 || cfg.system==='infantil' || !(pace>0)) return null;
+  var pc=getProjCfg(), today=new Date(); today.setHours(0,0,0,0);
+  var by=parseInt(cfg.birthYear,10)||0;
+  var rows=[], prev=null;
+  for(var i=idx;i<PROJ_BELTS.length;i++){
+    var b=PROJ_BELTS[i], cur=(i===idx);
+    var apg=cur?curAPG():(pc.apg[b]||40), N=cur?maxGraus():pc.graus;
+    var ri=cur?projRemainingCurrent():null;
+    var rem=cur?ri.rem:N*apg;
+    var regIso=cur?(pc.reg||cfg.beltSince||cycleStart||''):'';
+    var beltStart=cur?(regIso?parseDay(regIso):today):prev;
+    var classBase=cur?today:prev;
+    var classEnd=addDaysD(classBase, Math.round(rem/pace*7));
+    var minM=PROJ_MIN_MONTHS[b];
+    var minEnd=(minM && beltStart)?addMonthsD(beltStart,minM):null;
+    var ageEnd=by?new Date(by+PROJ_PROMO_AGE[b],0,1):null;
+    var promo=classEnd, bind='aulas';
+    if(minEnd && minEnd>promo){ promo=minEnd; bind='tempo'; }
+    if(ageEnd && ageEnd>promo){ promo=ageEnd; bind='idade'; }
+    if(promo<today) promo=today;
+    var degs=[], c=0;
+    for(var n=1;n<=N;n++){
+      if(cur){
+        if(graduations[n]){ degs.push({n:n, done:true, date:parseDay(graduations[n].date)}); continue; }
+        c+=ri.per[n-1];
+        degs.push({n:n, done:false, date:addDaysD(today, Math.round(c/pace*7))});
+      } else {
+        degs.push({n:n, done:false, date:addDaysD(classBase, Math.round(n*apg/pace*7))});
+      }
+    }
+    rows.push({belt:b, cur:cur, start:cur?today:prev, ibjjfStart:beltStart, classEnd:classEnd, minEnd:minEnd, ageEnd:ageEnd,
+               promo:promo, bind:bind, apg:apg, N:N, rem:rem, degs:degs,
+               slackDays:minEnd?Math.round((minEnd.getTime()-classEnd.getTime())/864e5):null});
+    prev=promo;
+  }
+  return {rows:rows, black:prev, pace:pace};
+}
+
+function projSetPace(v){
+  var n=parseFloat(String(v).replace(',','.'));
+  if(!(n>=0.5 && n<=7)){ toast('Informe de 0,5 a 7 aulas válidas por semana.'); renderProj(); return; }
+  freq=n; saveState(); renderTimeline(); updateAulas();
+}
+function projSetReg(v){ getProjCfg().reg=v||''; saveState(); renderProj(); renderGoal(); }
+function projSetApg(b,v){
+  var n=parseInt(v,10);
+  if(!(n>=1&&n<=200)){ toast('Aulas por grau: informe de 1 a 200.'); renderProj(); return; }
+  getProjCfg().apg[b]=n; saveState(); renderProj();
+}
+function projSetGraus(v){
+  var n=parseInt(v,10);
+  if(!(n>=1&&n<=11)){ toast('Graus por faixa: informe de 1 a 11.'); renderProj(); return; }
+  getProjCfg().graus=n; saveState(); renderProj();
+}
+function projUseReal(){
+  var t=new Date(); t.setHours(0,0,0,0);
+  var sum=0;
+  for(var i=0;i<28;i++) sum+=validOn(isoD(addDaysD(t,-i)));
+  if(sum===0){ toast('Ainda não há aulas válidas nas últimas 4 semanas.'); return; }
+  projSetPace(Math.max(0.5, Math.round(sum/4*2)/2));
+}
+
+function renderProj(){
+  var el=document.getElementById('proj-body'); if(!el) return;
+  if(cfg.system==='infantil'){
+    el.innerHTML='<div class="proj-note">A projeção até a faixa preta usa o sistema adulto (a partir dos 16 anos). Ela aparece aqui quando este usuário passar para o sistema adulto.</div>';
+    return;
+  }
+  if(PROJ_BELTS.indexOf(cfg.belt)<0){
+    el.innerHTML='<div class="proj-note">Este usuário já está na faixa '+escHtml(getBelt(cfg.belt).name)+'. A projeção cobre da faixa branca até a preta.</div>';
+    return;
+  }
+  var pace=freq<0.5?0.5:freq, P=projectToBlack(pace);
+  var today=new Date(); today.setHours(0,0,0,0);
+  var pc=getProjCfg(), h='', i, r;
+  var cur=P.rows[0];
+  // hero
+  h+='<div class="proj-hero"><div class="proj-hero-lbl">Faixa preta — mais cedo possível, aprovado em cada exame</div>'+
+     '<div class="proj-hero-date">'+fmtDateBR(P.black)+'</div>'+
+     '<div class="proj-hero-sub">em '+spanText(today,P.black)+' · ritmo de '+String(pace).replace('.',',')+' aulas válidas/sem</div></div>';
+  // controls
+  h+='<div class="proj-ctl">'+
+     '<label>Aulas válidas por semana<input type="number" step="0.5" min="0.5" max="7" value="'+pace+'" onchange="projSetPace(this.value)"></label>'+
+     '<label>Cadastro IBJJF na faixa atual<input type="date" value="'+escHtml(pc.reg||cfg.beltSince||cycleStart||'')+'" onchange="projSetReg(this.value)"></label>';
+  var bi=PROJ_BELTS.indexOf(cfg.belt);
+  if(bi<PROJ_BELTS.indexOf('roxa')) h+='<label>Aulas por grau — roxa<input type="number" min="1" max="200" value="'+pc.apg.roxa+'" onchange="projSetApg(\'roxa\',this.value)"></label>';
+  if(bi<PROJ_BELTS.indexOf('marrom')) h+='<label>Aulas por grau — marrom<input type="number" min="1" max="200" value="'+pc.apg.marrom+'" onchange="projSetApg(\'marrom\',this.value)"></label>';
+  if(bi<PROJ_BELTS.indexOf('marrom')) h+='<label>Graus por faixa (faixas futuras)<input type="number" min="1" max="11" value="'+pc.graus+'" onchange="projSetGraus(this.value)"></label>';
+  h+='<label>Atalho<button class="conf-btn" onclick="projUseReal()">Usar meu ritmo real (4 sem.)</button></label></div>';
+  // bar
+  var total=Math.max(1, P.black.getTime()-today.getTime());
+  h+='<div class="proj-h">Linha do tempo</div><div class="proj-bar">';
+  for(i=0;i<P.rows.length;i++){
+    r=P.rows[i];
+    var a=r.start.getTime(), d=r.promo.getTime()-a;
+    if(d<=0) continue;
+    var cls=Math.max(0, Math.min(d, r.classEnd.getTime()-a));
+    h+='<div class="proj-seg" style="width:'+(d/total*100).toFixed(2)+'%"><i style="width:'+(cls/d*100).toFixed(2)+'%;background:'+getBelt(r.belt).color+'"></i>'+
+       (d>cls?'<i class="wait" style="width:'+((d-cls)/d*100).toFixed(2)+'%;background:'+getBelt(r.belt).color+'"></i>':'')+'</div>';
+  }
+  h+='</div><div class="proj-bar-leg"><span>hoje</span><span>listrado = espera pelo tempo mínimo IBJJF</span><span>preta</span></div>';
+  // belts
+  h+='<div class="proj-h">Passo a passo</div>';
+  for(i=0;i<P.rows.length;i++){
+    r=P.rows[i];
+    var bt=getBelt(r.belt), nextName=(i+1<P.rows.length)?getBelt(P.rows[i+1].belt).name:'Preta';
+    var tag=r.bind==='tempo'?'<span class="proj-tag t">trava: tempo IBJJF</span>':(r.bind==='idade'?'<span class="proj-tag i">trava: idade mínima</span>':'<span class="proj-tag a">trava: suas aulas</span>');
+    h+='<div class="proj-belt"><div class="proj-belt-top"><div class="proj-belt-name"><span class="proj-chip" style="background:'+bt.color+'"></span>'+escHtml(bt.name)+' → '+nextName+'</div>'+
+       '<div class="proj-belt-date">'+fmtDateBR(r.promo)+'</div></div><div class="proj-belt-lines">'+
+       (r.cur?('Faltam <b>'+r.rem+'</b> aulas válidas ('+r.N+' graus × '+r.apg+')'):('<b>'+(r.N*r.apg)+'</b> aulas válidas ('+r.N+' graus × '+r.apg+')'))+
+       ' · aulas completas em <b>'+fmtDateBR(r.classEnd)+'</b><br>'+
+       (r.minEnd?('Tempo mínimo IBJJF ('+(PROJ_MIN_MONTHS[r.belt]/12).toString().replace('.',',')+' ano'+(PROJ_MIN_MONTHS[r.belt]===12?'':'s')+' a partir de '+fmtDateBR(r.ibjjfStart)+'): <b>'+fmtDateBR(r.minEnd)+'</b><br>'):'')+
+       (r.ageEnd?('Idade mínima atingida em <b>'+fmtDateBR(r.ageEnd)+'</b><br>'):'')+
+       tag+
+       (r.bind==='tempo' && r.slackDays>0?(' <span class="proj-tag">folga de '+Math.round(r.slackDays/7)+' sem.</span>'):'')+
+       '</div><details><summary>Datas de cada grau</summary><div style="margin-top:4px">';
+    for(var g=0;g<r.degs.length;g++) h+=r.degs[g].n+'º grau: '+(r.degs[g].done?'recebido em ':'')+'<b style="color:var(--text)">'+fmtDateBR(r.degs[g].date)+'</b><br>';
+    h+='</div></details></div>';
+  }
+  // sensitivity
+  var paces=[2.5,3,3.5,4,5], seen={}, list=[];
+  paces.push(pace);
+  for(i=0;i<paces.length;i++){ var key=String(paces[i]); if(!seen[key]){ seen[key]=1; list.push(paces[i]); } }
+  list.sort(function(x,y){ return x-y; });
+  h+='<div class="proj-h">Efeito do ritmo semanal</div><table class="proj-sens"><tr><th>Válidas/sem</th><th>Faixa preta</th><th>vs. ritmo atual</th></tr>';
+  for(i=0;i<list.length;i++){
+    var pp=projectToBlack(list[i]);
+    var dm=projMonthsDiff(P.black, pp.black);
+    var dtxt=Math.abs(dm)<0.05?'—':((dm<0?'':'+')+String(dm).replace('.',',')+' meses');
+    h+='<tr'+(list[i]===pace?' class="base"':'')+'><td>'+String(list[i]).replace('.',',')+'</td><td>'+fmtDateBR(pp.black)+'</td><td>'+dtxt+'</td></tr>';
+  }
+  h+='</table>';
+  var up=projectToBlack(pace+1);
+  var gain=projMonthsDiff(up.black,P.black);
+  h+='<div class="proj-note"><b style="color:var(--text)">+1 aula válida por semana</b> ('+String(pace).replace('.',',')+' → '+String(pace+1).replace('.',',')+') '+
+     (gain>=0.1?('adianta a faixa preta em cerca de <b style="color:var(--text)">'+String(gain).replace('.',',')+' meses</b>.'):'não muda a data da preta.');
+  if(cur.bind==='tempo') h+=' Na faixa '+escHtml(getBelt(cur.belt).name)+' a data da promoção é travada pelo tempo mínimo da IBJJF: as aulas extras daqui até lá aceleram os graus, não a faixa. O ganho na data da preta vem das faixas seguintes, onde o limite são as aulas.';
+  h+='</div>';
+  h+='<div class="proj-h">Premissas</div><ul class="proj-note">'+
+     '<li>Exame feito assim que você cumpre as aulas e o tempo mínimo, com aprovação em todos.</li>'+
+     '<li>Tempo mínimo IBJJF contado a partir do cadastro na faixa (Art. 3.2.1): azul 2 anos, roxa 1,5 ano, marrom 1 ano.</li>'+
+     '<li>Aulas feitas enquanto você espera o tempo mínimo não passam para a faixa seguinte.</li>'+
+     '<li>Ritmo constante, sem lesão, viagem ou feriado. Com 10% de faltas a preta se afasta alguns meses (veja a tabela).</li>'+
+     '<li>Idade mínima: marrom 18 e preta 19 anos (18 só para campeão mundial adulto na marrom). Informe o ano de nascimento nas configurações para o app aplicar essa regra.</li>'+
+     '<li>A promoção é decisão do professor; a IBJJF só reconhece graduação que respeite os mínimos (Art. 3.2.2).</li></ul>';
+  el.innerHTML=h;
+}
+
+// ── META SEMANAL E INCENTIVOS ────────────────────────────────────────────────
+function mondayOf(d){
+  var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  x.setDate(x.getDate()-((x.getDay()+6)%7));
+  return x;
+}
+function validInWeek(mon){
+  var s=0;
+  for(var i=0;i<7;i++) s+=validOn(isoD(addDaysD(mon,i)));
+  return s;
+}
+function nextDegreeInfo(){
+  var gp=gradeProgress(), N=maxGraus();
+  for(var n=1;n<=N;n++) if(!graduations[n]) return {n:n, rem:Math.max(0,curAPG()-gp['raw'+n])};
+  return null;
+}
+// classes that count for the degrees, still to come this week (Mon-Sun) and not yet checked in
+function upcomingValidSlots(){
+  var now=new Date(), td=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var hhmm=p2g(now.getHours())+':'+p2g(now.getMinutes());
+  var left=7-((td.getDay()+6)%7), out=[];
+  for(var off=0;off<left;off++){
+    var d=addDaysD(td,off), k=isoD(d), sl=slotsForDow(d.getDay());
+    for(var i=0;i<sl.length;i++){
+      if(!lvCounts(sl[i].lv)) continue;
+      if(off===0 && sl[i].h<=hhmm) continue;
+      if(findCheckin(k,sl[i].id)>=0) continue;
+      out.push({k:k, off:off, s:sl[i], dow:d.getDay()});
+    }
+  }
+  return out;
+}
+function dayWord(u){ return u.off===0?'hoje':(u.off===1?'amanhã':WD_NAMES[u.dow]); }
+function weekStreak(goal){
+  var keys=Object.keys(trainDays);
+  var thisMon=mondayOf(new Date());
+  var first;
+  if(cycleStart){ first=mondayOf(addDaysD(parseDay(cycleStart),7)); }
+  else if(keys.length){ keys.sort(); first=mondayOf(parseDay(keys[0])); }
+  else first=thisMon;
+  var run=0, best=0;
+  for(var m=new Date(first.getTime()); m<thisMon; m=addDaysD(m,7)){
+    if(validInWeek(m)>=goal){ run++; if(run>best) best=run; } else run=0;
+  }
+  var curV=validInWeek(thisMon), cur=run+(curV>=goal?1:0);
+  if(cur>best) best=cur;
+  return {cur:cur, best:best, last:validInWeek(addDaysD(thisMon,-7)), curV:curV};
+}
+function goalStep(d){
+  var n=goalWeek+d;
+  if(n<1||n>10) return;
+  goalWeek=n; saveState(); renderGoal();
+}
+function goalScroll(){
+  var el=document.getElementById('goal-box');
+  if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'center'});
+}
+function checkinMessage(v){
+  if(!v) return 'Aula registrada — não conta para a graduação';
+  var wk=validInWeek(mondayOf(new Date())), nd=nextDegreeInfo(), t='Aula válida registrada';
+  if(nd) t+=nd.rem>0?(' — faltam '+nd.rem+' para o '+nd.n+'º grau'):(' — '+nd.n+'º grau completo: confirme com o Sensei');
+  if(wk===goalWeek) t+=' · meta da semana batida ('+wk+'/'+goalWeek+')';
+  else t+=' · semana '+wk+'/'+goalWeek;
+  return t;
+}
+function renderGoal(){
+  var box=document.getElementById('goal-box');
+  var chip=document.getElementById('goal-chip');
+  var goal=goalWeek>0?goalWeek:4;
+  var today=new Date(); today.setHours(0,0,0,0);
+  var st=weekStreak(goal), cur=st.curV;
+  var daysLeft=7-((today.getDay()+6)%7);
+  var up=upcomingValidSlots(), need=Math.max(0,goal-cur);
+  if(chip){
+    chip.textContent='Meta '+cur+'/'+goal;
+    if(cur>=goal) chip.classList.add('met'); else chip.classList.remove('met');
+  }
+  if(!box) return;
+  var h='<div class="goal-head"><div class="goal-title">Meta da semana</div><div class="goal-step">aulas válidas'+
+        '<button onclick="goalStep(-1)" aria-label="Diminuir meta">&minus;</button><b>'+goal+'</b><button onclick="goalStep(1)" aria-label="Aumentar meta">+</button></div></div>';
+  h+='<div class="goal-bar">';
+  var cells=Math.max(goal,cur);
+  for(var i=0;i<cells;i++) h+='<span class="'+(i<goal?(i<cur?'on':''):'extra')+'"></span>';
+  h+='</div>';
+  h+='<div class="goal-line"><b>'+cur+'</b> de '+goal+' aulas válidas · '+(daysLeft===1?'último dia da semana':daysLeft+' dias restantes')+'</div>';
+  var msg;
+  if(cur>=goal){
+    msg='Meta batida'+(cur>goal?(' com '+(cur-goal)+' a mais'):'')+'. Cada aula válida extra continua encurtando o caminho até o próximo grau.';
+  } else if(!up.length){
+    msg='Não há mais aula que conta na grade até domingo. Faltaram '+need+' para a meta; vale registrar uma aula avulsa se treinar em outro horário.';
+  } else if(up.length<need){
+    msg='Restam só '+up.length+' aula'+(up.length===1?'':'s')+' que contam na grade; a meta de '+goal+' não fecha esta semana, mas cada uma soma. Próxima: '+dayWord(up[0])+' '+up[0].s.h+' — '+escHtml(slotLabel(up[0].s))+'.';
+  } else {
+    msg='Faltam <b>'+need+'</b> para a meta. Próxima aula que conta: <b>'+dayWord(up[0])+' '+up[0].s.h+'</b> — '+escHtml(slotLabel(up[0].s))+'. Ainda cabem '+up.length+' na grade até domingo.';
+  }
+  h+='<div class="goal-msg">'+msg+'</div>';
+  var nd=nextDegreeInfo(), pace=freq<0.5?0.5:freq, meta=[];
+  if(nd && nd.rem>0){
+    var dd=addDaysD(today, Math.round(nd.rem/pace*7));
+    meta.push('Faltam <b>'+nd.rem+'</b> aulas válidas para o <b>'+nd.n+'º grau</b> (~'+fmtDateBR(dd)+' a '+String(pace).replace('.',',')+'/sem). Cada aula válida adianta esse grau em ~'+Math.max(1,Math.round(7/pace))+' dias.');
+  } else if(nd){
+    meta.push('Aulas do <b>'+nd.n+'º grau</b> completas. Falta a confirmação do Sensei.');
+  }
+  var P=projectToBlack(pace);
+  if(P){
+    var r0=P.rows[0];
+    if(r0.bind==='tempo' && r0.slackDays>14) meta.push('Faixa '+escHtml(getBelt(r0.belt).name)+': o prazo da promoção é fixo ('+fmtDateBR(r0.promo)+'). No ritmo atual você chega às aulas '+Math.round(r0.slackDays/7)+' semanas antes; o ganho de tempo na preta vem a partir da próxima faixa.');
+    else meta.push('Faixa preta no ritmo atual: <b>'+fmtDateBR(P.black)+'</b>.');
+  }
+  meta.push('Semanas seguidas na meta: <b>'+st.cur+'</b> (recorde '+st.best+') · semana passada: <b>'+st.last+'/'+goal+'</b>');
+  h+='<div class="goal-meta">'+meta.join('<br>')+'</div>';
+  box.innerHTML=h;
+  if(cur>=goal) box.classList.add('met'); else box.classList.remove('met');
+}
+
+function runProjSetupOnce(){
+  var id=profileOrder[0];
+  if(!id) return;
+  if(id===activeId){
+    if(projV1) return;
+    freq=3; projV1=true; saveState();
+  } else if(profilesStore[id]){
+    var pd=profilesStore[id].data=profilesStore[id].data||{};
+    if(pd.projV1) return;
+    pd.freq=3; pd.projV1=true; saveState();
+  }
+}
+
 // ── INIT ──────────────────────────────────────────────────────────────────────
 loadState();
 var curriculoAdded=0;
 try{ curriculoAdded=runCurriculoImportOnce(); }catch(eCur){}
+try{ runProjSetupOnce(); }catch(eProj){}
 calGoToday();
 loadPanelOrder();
 applyPanelOrder();
